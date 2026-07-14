@@ -1,0 +1,1 @@
+export const profile={name:'0xheycat',links:{github:'https://github.com/0xheycat',x:'https://x.com/0xheycat'}}

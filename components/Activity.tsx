@@ -1,0 +1,1 @@
+export default function Activity(){return <section><h2>Activity</h2><p>Open source work, experiments, and development updates.</p></section>}
