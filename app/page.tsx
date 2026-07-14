@@ -1,3 +1,13 @@
-const projects=[{name:"HeyCatLabs",description:"Personal development space for experiments, tools, and open source projects."},{name:"Purr MCP",description:"Infrastructure and tooling experiments around AI agents and developer workflows."}];
+import Hero from "@/components/Hero";
+import Projects from "@/components/Projects";
+import ThemeToggle from "@/components/ThemeToggle";
 
-export default function Home(){return <main className="container"><section className="hero"><p>@0xheycat</p><h1>Building tools, experiments, and open source projects.</h1><p className="muted">Developer profile, projects, and technical work.</p><div className="links"><a href="https://github.com/0xheycat">GitHub</a><a href="https://x.com/0xheycat">X</a><a href="https://warpcast.com/0xheycat">Farcaster</a></div></section><section><h2>Projects</h2><div className="grid">{projects.map(p=><article key={p.name}><h3>{p.name}</h3><p>{p.description}</p></article>)}</div></section></main>}
+export default function Home() {
+  return (
+    <main>
+      <ThemeToggle />
+      <Hero />
+      <Projects />
+    </main>
+  );
+}
