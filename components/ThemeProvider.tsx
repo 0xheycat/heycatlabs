@@ -1,3 +1,5 @@
-export default function ThemeProvider({ children }: { children: React.ReactNode }) {
-  return children
+import type { ReactNode } from 'react';
+
+export default function ThemeProvider({ children }: { children: ReactNode }) {
+  return <>{children}</>;
 }
