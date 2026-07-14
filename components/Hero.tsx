@@ -1,6 +1,6 @@
-import { ArrowDown, ArrowUpRight, Code2 } from "lucide-react";
-import type { GithubProfile } from "@/lib/github";
-import { site } from "@/data/site";
+import { ArrowDown, ArrowUpRight, Code2 } from 'lucide-react';
+import { site } from '@/data/site';
+import type { GithubProfile } from '@/lib/github';
 
 type HeroProps = {
   profile: GithubProfile;
@@ -9,17 +9,17 @@ type HeroProps = {
 
 export default function Hero({ profile, stars }: HeroProps) {
   const stats = [
-    { value: profile.public_repos, label: "public repos" },
-    { value: stars, label: "repo stars" },
-    { value: profile.followers, label: "followers" },
+    { value: profile.public_repos, label: 'public repos' },
+    { value: stars, label: 'repo stars' },
+    { value: profile.followers, label: 'followers' },
   ];
 
   return (
     <section className="hero" id="top">
       <div className="hero-copy">
         <div className="availability"><span /> Building in public</div>
-        <p className="hero-kicker">Independent developer · Web3 · Open source</p>
-        <h1>I build tools that turn complex workflows into usable products.</h1>
+        <p className="hero-kicker">Independent developer · Web3 · Agent tooling</p>
+        <h1>{site.title}</h1>
         <p className="hero-description">{site.description}</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#work">
@@ -44,7 +44,7 @@ export default function Hero({ profile, stars }: HeroProps) {
         </div>
         <div className="identity-terminal" aria-label="Current focus">
           <span className="prompt">$</span>
-          <span>shipping agent infrastructure</span>
+          <span>shipping practical agent infrastructure</span>
           <i aria-hidden="true" />
         </div>
       </aside>
