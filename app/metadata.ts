@@ -1,0 +1,1 @@
+export const metadata={title:'0xheycat',description:'Developer profile and open source projects.'}
