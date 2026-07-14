@@ -1,4 +1,4 @@
-import { Blocks, Bot, Code2, Github, Radio, Twitter } from "lucide-react";
+import { AtSign, Blocks, Bot, Code2, Radio } from "lucide-react";
 
 export const site = {
   name: "0xheycat",
@@ -6,8 +6,8 @@ export const site = {
   description:
     "Independent developer building MCP infrastructure, automation systems, developer tooling, and practical onchain products.",
   profiles: [
-    { label: "GitHub", href: "https://github.com/0xheycat", icon: Github },
-    { label: "X", href: "https://x.com/0xheycat", icon: Twitter },
+    { label: "GitHub", href: "https://github.com/0xheycat", icon: Code2 },
+    { label: "X", href: "https://x.com/0xheycat", icon: AtSign },
     { label: "Farcaster", href: "https://warpcast.com/0xheycat", icon: Radio },
   ],
   capabilities: [

@@ -1,4 +1,4 @@
-import { ArrowUpRight, GitFork, Github, Star } from "lucide-react";
+import { ArrowUpRight, Code2, GitFork, Star } from "lucide-react";
 import type { GithubRepository } from "@/lib/github";
 
 function formatDate(value: string) {
@@ -9,7 +9,7 @@ export default function Projects({ repositories }: { repositories: GithubReposit
   if (!repositories.length) {
     return (
       <div className="empty-state">
-        <Github size={22} aria-hidden="true" />
+        <Code2 size={22} aria-hidden="true" />
         <p>Repository data is temporarily unavailable. The work is still available directly on GitHub.</p>
         <a href="https://github.com/0xheycat?tab=repositories" target="_blank" rel="noreferrer">Browse repositories <ArrowUpRight size={15} /></a>
       </div>

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Github } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Code2 } from "lucide-react";
 import type { GithubProfile } from "@/lib/github";
 import { site } from "@/data/site";
 
@@ -26,7 +26,7 @@ export default function Hero({ profile, stars }: HeroProps) {
             Explore the work <ArrowDown size={17} aria-hidden="true" />
           </a>
           <a className="button button-secondary" href={profile.html_url} target="_blank" rel="noreferrer">
-            <Github size={17} aria-hidden="true" /> GitHub profile <ArrowUpRight size={15} aria-hidden="true" />
+            <Code2 size={17} aria-hidden="true" /> GitHub profile <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
       </div>
