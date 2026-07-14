@@ -4,8 +4,10 @@ import './globals.css';
 
 const title = '0xheycat — Developer Tools, Agent Infrastructure, Onchain Experiments';
 const description = 'Personal developer hub for 0xheycat: MCP infrastructure, automation systems, developer tooling, and practical Web3 experiments.';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://heycatlabs.vercel.app';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title,
   description,
   applicationName: 'HeyCatLabs',
@@ -22,6 +24,7 @@ export const metadata: Metadata = {
     description,
     type: 'website',
     siteName: 'HeyCatLabs',
+    url: '/',
   },
   twitter: {
     card: 'summary_large_image',
