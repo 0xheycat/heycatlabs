@@ -12,6 +12,7 @@ export const site = {
       href: 'https://github.com/0xheycat',
       detail: 'Repositories and source code',
       icon: Code2,
+      group: 'primary' as const,
     },
     {
       label: 'X',
@@ -19,34 +20,39 @@ export const site = {
       href: 'https://x.com/0xheycat',
       detail: 'Short project updates',
       icon: AtSign,
+      group: 'primary' as const,
     },
     {
       label: 'Farcaster',
       handle: '@heycat',
       href: 'https://farcaster.xyz/heycat',
-      detail: 'Onchain profile and conversations',
+      detail: 'Onchain posts and conversations',
       icon: Radio,
+      group: 'primary' as const,
     },
     {
       label: 'Talent Protocol',
       handle: 'builder profile',
       href: 'https://talent.app/5877a3d8-8c10-43f3-aed5-a73e462b5bc6/',
-      detail: 'Builder credentials and activity',
+      detail: 'Builder credentials and ecosystem activity',
       icon: Code2,
+      group: 'additional' as const,
     },
     {
       label: 'Telegram',
       handle: 'HaycatFAM',
       href: 'https://t.me/HaycatFAM',
-      detail: 'Community chat',
+      detail: 'HeyCat community channel',
       icon: Send,
+      group: 'additional' as const,
     },
     {
       label: 'Zora',
       handle: '@heycats',
       href: 'https://zora.co/@heycats',
-      detail: 'Onchain media and releases',
+      detail: 'Onchain creative profile',
       icon: Radio,
+      group: 'additional' as const,
     },
   ],
   systems: [
@@ -55,6 +61,7 @@ export const site = {
       name: 'Purr Verify MCP',
       repoNames: ['Purr-Verify-MCP'],
       href: 'https://github.com/0xheycat/Purr-Verify-MCP',
+      caseStudyHref: '/work/purr-verify',
       status: 'live',
       category: 'verification runtime',
       description:
@@ -66,6 +73,7 @@ export const site = {
       name: 'Purr GitHub MCP',
       repoNames: ['Purr-github-MCP', 'Purr-GitHub-MCP'],
       href: 'https://github.com/0xheycat/Purr-github-MCP',
+      caseStudyHref: '/work/purr-github',
       status: 'live',
       category: 'repository operations',
       description:
@@ -77,6 +85,7 @@ export const site = {
       name: 'X-Discord-Builder',
       repoNames: ['X-Discord-Builder'],
       href: 'https://github.com/0xheycat/X-Discord-Builder',
+      caseStudyHref: null,
       status: 'building',
       category: 'Discord tooling',
       description:
@@ -88,6 +97,7 @@ export const site = {
       name: 'HeyCatLabs',
       repoNames: ['heycatlabs'],
       href: 'https://github.com/0xheycat/heycatlabs',
+      caseStudyHref: null,
       status: 'active',
       category: 'public index',
       description:

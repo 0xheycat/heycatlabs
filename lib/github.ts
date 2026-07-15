@@ -21,11 +21,16 @@ export type GithubRepository = {
   updated_at: string;
 };
 
+export type GithubResult<T> = {
+  data: T;
+  source: 'live' | 'fallback';
+};
+
 const fallbackProfile: GithubProfile = {
   login: '0xheycat',
   avatar_url: 'https://github.com/0xheycat.png',
   html_url: 'https://github.com/0xheycat',
-  bio: 'Developer building practical tools, experiments, and open-source systems.',
+  bio: 'MCP projects, repository tooling, and web3 experiments.',
   public_repos: 0,
   followers: 0,
 };
@@ -34,7 +39,7 @@ const fallbackRepositories: GithubRepository[] = [
   {
     id: 1,
     name: 'heycatlabs',
-    description: 'Personal developer hub for projects, experiments, and public identity.',
+    description: 'Public project index and developer profile for 0xheycat.',
     html_url: 'https://github.com/0xheycat/heycatlabs',
     homepage: null,
     language: 'TypeScript',
@@ -42,12 +47,12 @@ const fallbackRepositories: GithubRepository[] = [
     forks_count: 0,
     fork: false,
     archived: false,
-    updated_at: new Date().toISOString(),
+    updated_at: '2026-07-15T00:00:00.000Z',
   },
   {
     id: 2,
     name: 'Purr-Verify-MCP',
-    description: 'Runtime verification server for agent-driven development workflows.',
+    description: 'Runtime verification service for repository workflows.',
     html_url: 'https://github.com/0xheycat/Purr-Verify-MCP',
     homepage: null,
     language: 'TypeScript',
@@ -55,12 +60,12 @@ const fallbackRepositories: GithubRepository[] = [
     forks_count: 0,
     fork: false,
     archived: false,
-    updated_at: new Date().toISOString(),
+    updated_at: '2026-07-15T00:00:00.000Z',
   },
   {
     id: 3,
     name: 'Purr-github-MCP',
-    description: 'GitHub repository operations for safe agent execution.',
+    description: 'GitHub repository operations for controlled agent execution.',
     html_url: 'https://github.com/0xheycat/Purr-github-MCP',
     homepage: null,
     language: 'TypeScript',
@@ -68,7 +73,7 @@ const fallbackRepositories: GithubRepository[] = [
     forks_count: 0,
     fork: false,
     archived: false,
-    updated_at: new Date().toISOString(),
+    updated_at: '2026-07-15T00:00:00.000Z',
   },
 ];
 
@@ -85,27 +90,35 @@ function githubHeaders(): HeadersInit {
   return headers;
 }
 
-async function githubFetch<T>(path: string, fallback: T): Promise<T> {
+async function githubFetchResult<T>(path: string, fallback: T): Promise<GithubResult<T>> {
   try {
     const response = await fetch(`https://api.github.com${path}`, {
       headers: githubHeaders(),
       next: { revalidate: 3600 },
     });
 
-    if (!response.ok) return fallback;
-    return (await response.json()) as T;
+    if (!response.ok) return { data: fallback, source: 'fallback' };
+    return { data: (await response.json()) as T, source: 'live' };
   } catch {
-    return fallback;
+    return { data: fallback, source: 'fallback' };
   }
 }
 
-export function getGithubProfile() {
-  return githubFetch<GithubProfile>('/users/0xheycat', fallbackProfile);
+export function getGithubProfileResult() {
+  return githubFetchResult<GithubProfile>('/users/0xheycat', fallbackProfile);
 }
 
-export function getGithubRepositories() {
-  return githubFetch<GithubRepository[]>(
+export function getGithubRepositoriesResult() {
+  return githubFetchResult<GithubRepository[]>(
     '/users/0xheycat/repos?per_page=100&sort=updated',
     fallbackRepositories,
   );
+}
+
+export async function getGithubProfile() {
+  return (await getGithubProfileResult()).data;
+}
+
+export async function getGithubRepositories() {
+  return (await getGithubRepositoriesResult()).data;
 }

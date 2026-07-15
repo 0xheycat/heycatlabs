@@ -5,33 +5,38 @@ import Projects from '@/components/Projects';
 import Socials from '@/components/Socials';
 import TechStack from '@/components/TechStack';
 import Workflow from '@/components/Workflow';
-import { getGithubProfile, getGithubRepositories } from '@/lib/github';
+import {
+  getGithubProfileResult,
+  getGithubRepositoriesResult,
+} from '@/lib/github';
 
 export default async function Home() {
-  const [profile, repositories] = await Promise.all([
-    getGithubProfile(),
-    getGithubRepositories(),
+  const [profileResult, repositoriesResult] = await Promise.all([
+    getGithubProfileResult(),
+    getGithubRepositoriesResult(),
   ]);
 
-  const publicRepositories = repositories
+  const publicRepositories = repositoriesResult.data
     .filter((repository) => !repository.fork && !repository.archived)
     .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
 
-  const totalStars = publicRepositories.reduce(
-    (sum, repository) => sum + repository.stargazers_count,
-    0,
-  );
+  const githubAvailable =
+    profileResult.source === 'live' && repositoriesResult.source === 'live';
 
   return (
     <PageShell>
-      <Hero profile={profile} repositories={publicRepositories} totalStars={totalStars} />
+      <Hero
+        profile={profileResult.data}
+        repositories={publicRepositories}
+        githubAvailable={githubAvailable}
+      />
       <TechStack />
-      <Projects repositories={publicRepositories} />
+      <Projects repositories={publicRepositories} githubAvailable={githubAvailable} />
       <Workflow />
       <Activity
-        profile={profile}
+        profile={profileResult.data}
         repositories={publicRepositories.slice(0, 6)}
-        totalStars={totalStars}
+        githubAvailable={githubAvailable}
       />
       <Socials />
     </PageShell>

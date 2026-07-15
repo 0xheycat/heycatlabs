@@ -1,9 +1,24 @@
 import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { site } from '@/data/site';
 import './globals.css';
 
+const geistSans = Geist({
+  subsets: ['latin'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+});
+
 const title = '0xheycat — Projects, Tools, and Public Work';
-const description = 'A public index of 0xheycat projects, MCP tooling, repository automation, Discord tools, and web3 experiments.';
+const description =
+  'A public index of 0xheycat projects, MCP tooling, repository automation, Discord tools, and web3 experiments.';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://heycatlabs.vercel.app';
 
 export const metadata: Metadata = {
@@ -22,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    type: 'website',
+    type: 'profile',
     siteName: 'HeyCatLabs',
     url: '/',
   },
@@ -39,8 +54,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: 'dark light',
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#07090f' },
-    { media: '(prefers-color-scheme: light)', color: '#f7f8fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0a08' },
+    { media: '(prefers-color-scheme: light)', color: '#f3ecdc' },
   ],
 };
 
@@ -56,11 +71,31 @@ const themeBootstrap = `
   }
 `;
 
+const profileJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: title,
+  url: siteUrl,
+  mainEntity: {
+    '@type': 'Person',
+    name: '0xheycat',
+    alternateName: 'heycat',
+    url: siteUrl,
+    sameAs: site.profiles.map((profile) => profile.href),
+  },
+};
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
-      <body>
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(profileJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
         {children}
       </body>
     </html>

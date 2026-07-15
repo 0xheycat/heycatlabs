@@ -5,9 +5,10 @@ import Navbar from './Navbar';
 export default function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="page-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="progress-line" aria-hidden="true" />
       <Navbar />
-      <main>{children}</main>
+      <main id="main-content">{children}</main>
       <Footer />
     </div>
   );

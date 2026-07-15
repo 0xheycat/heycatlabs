@@ -1,4 +1,5 @@
-import { ArrowUpRight, GitFork, Star } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, BookOpenText, GitFork, Star } from 'lucide-react';
 import { site } from '@/data/site';
 import type { GithubRepository } from '@/lib/github';
 import SectionHeader from './SectionHeader';
@@ -9,7 +10,13 @@ function findRepository(repositories: GithubRepository[], names: readonly string
   );
 }
 
-export default function Projects({ repositories }: { repositories: GithubRepository[] }) {
+export default function Projects({
+  repositories,
+  githubAvailable,
+}: {
+  repositories: GithubRepository[];
+  githubAvailable: boolean;
+}) {
   return (
     <section className="section" id="systems">
       <SectionHeader
@@ -42,13 +49,26 @@ export default function Projects({ repositories }: { repositories: GithubReposit
 
               <footer className="system-footer">
                 <div>
-                  <span><Star size={13} aria-hidden="true" />{repository?.stargazers_count ?? 0}</span>
-                  <span><GitFork size={13} aria-hidden="true" />{repository?.forks_count ?? 0}</span>
+                  {githubAvailable && repository ? (
+                    <>
+                      <span><Star size={13} aria-hidden="true" />{repository.stargazers_count}</span>
+                      <span><GitFork size={13} aria-hidden="true" />{repository.forks_count}</span>
+                    </>
+                  ) : (
+                    <span>GitHub data unavailable</span>
+                  )}
                   <span>{repository?.language ?? 'Project'}</span>
                 </div>
-                <a href={system.href} target="_blank" rel="noreferrer" aria-label={`Open ${system.name}`}>
-                  Repository <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
+                <div className="system-links">
+                  {system.caseStudyHref ? (
+                    <Link href={system.caseStudyHref}>
+                      Case study <BookOpenText size={14} aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                  <a href={system.href} target="_blank" rel="noreferrer" aria-label={`Open ${system.name} repository`}>
+                    Repository <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
               </footer>
             </article>
           );
