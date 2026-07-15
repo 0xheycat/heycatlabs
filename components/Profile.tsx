@@ -7,12 +7,12 @@ export default function Profile({ profile }: { profile: GithubProfile }) {
       <div className="section-panel">
         <SectionHeader
           eyebrow="Profile"
-          title="A focused builder profile, not a link page."
-          description="This hub is designed as a clean public identity layer for GitHub and X bios."
+          title="Public developer identity for 0xheycat."
+          description="A compact hub for source, systems, and active experiments."
         />
         <div className="profile-grid">
           <p className="profile-copy">
-            0xheycat builds MCP infrastructure, automation workflows, developer tooling, and wallet-native product experiments. The site keeps the focus on work, systems, and public presence without generic marketing copy.
+            0xheycat builds MCP infrastructure, automation workflows, developer tooling, and wallet-native product experiments. The page keeps the focus on technical work and public proof.
           </p>
           <div className="profile-card">
             <p className="label">GitHub bio</p>

@@ -9,7 +9,7 @@ export default function Socials() {
         <SectionHeader
           eyebrow="Presence"
           title="Public profiles"
-          description="Direct profile links only. No Linktree embed, no duplicate profile page behavior."
+          description="Direct links for source, updates, and context."
           id="social-presence"
         />
         <div className="social-grid">
