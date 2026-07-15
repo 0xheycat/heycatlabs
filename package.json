@@ -11,7 +11,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "playwright:install": "playwright install chromium",
+    "test:responsive": "playwright test tests/responsive.spec.ts",
+    "test:visual": "playwright test tests/responsive.spec.ts"
   },
   "dependencies": {
     "lucide-react": "1.24.0",
@@ -20,6 +23,7 @@
     "react-dom": "19.2.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.55.0",
     "@types/node": "26.1.1",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
