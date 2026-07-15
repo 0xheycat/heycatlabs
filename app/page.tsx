@@ -1,13 +1,10 @@
 import Activity from '@/components/Activity';
-import Contact from '@/components/Contact';
-import Experience from '@/components/Experience';
-import GitHubStats from '@/components/GitHubStats';
 import Hero from '@/components/Hero';
 import PageShell from '@/components/PageShell';
-import Profile from '@/components/Profile';
 import Projects from '@/components/Projects';
 import Socials from '@/components/Socials';
 import TechStack from '@/components/TechStack';
+import Workflow from '@/components/Workflow';
 import { getGithubProfile, getGithubRepositories } from '@/lib/github';
 
 export default async function Home() {
@@ -20,20 +17,23 @@ export default async function Home() {
     .filter((repository) => !repository.fork && !repository.archived)
     .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
 
-  const totalStars = publicRepositories.reduce((sum, repository) => sum + repository.stargazers_count, 0);
-  const featuredRepositories = publicRepositories.slice(0, 6);
+  const totalStars = publicRepositories.reduce(
+    (sum, repository) => sum + repository.stargazers_count,
+    0,
+  );
 
   return (
     <PageShell>
-      <Hero profile={profile} stars={totalStars} />
-      <Profile profile={profile} />
-      <Socials />
-      <Projects repositories={featuredRepositories} />
-      <GitHubStats profile={profile} repositories={publicRepositories} totalStars={totalStars} />
-      <Experience />
+      <Hero profile={profile} repositories={publicRepositories} totalStars={totalStars} />
       <TechStack />
-      <Activity repositories={publicRepositories.slice(0, 5)} />
-      <Contact />
+      <Projects repositories={publicRepositories} />
+      <Workflow />
+      <Activity
+        profile={profile}
+        repositories={publicRepositories.slice(0, 6)}
+        totalStars={totalStars}
+      />
+      <Socials />
     </PageShell>
   );
 }

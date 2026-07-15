@@ -1,21 +1,17 @@
-import SectionHeader from './SectionHeader';
-
-const stack = ['TypeScript', 'React', 'Next.js', 'Node.js', 'Bun', 'MCP', 'GitHub API', 'Web3', 'Automation', 'Product UI'];
+import { site } from '@/data/site';
 
 export default function TechStack() {
+  const items = [...site.stack, ...site.stack];
+
   return (
-    <section className="section" aria-labelledby="stack">
-      <div className="section-panel">
-        <SectionHeader
-          eyebrow="Stack"
-          title="Tools used to ship"
-          description="A compact snapshot of the technologies behind the work."
-          id="stack"
-        />
-        <div className="stack-list">
-          {stack.map((item) => <span key={item}>{item}</span>)}
-        </div>
+    <div className="stack-rail" aria-label="Technology stack">
+      <div className="stack-track">
+        {items.map((item, index) => (
+          <span key={`${item}-${index}`}>
+            {item}<i aria-hidden="true">·</i>
+          </span>
+        ))}
       </div>
-    </section>
+    </div>
   );
 }
