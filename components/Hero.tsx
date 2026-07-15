@@ -1,15 +1,24 @@
-import { ArrowDown, ArrowUpRight, CheckCircle2, Terminal } from 'lucide-react';
+import { AlertCircle, ArrowDown, ArrowUpRight, CheckCircle2, Terminal } from 'lucide-react';
 import { site } from '@/data/site';
 import type { GithubProfile, GithubRepository } from '@/lib/github';
 
 type HeroProps = {
   profile: GithubProfile;
   repositories: GithubRepository[];
-  totalStars: number;
+  githubAvailable: boolean;
 };
 
-export default function Hero({ profile, repositories, totalStars }: HeroProps) {
-  const latest = repositories[0];
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat('en', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(new Date(value));
+}
+
+export default function Hero({ profile, repositories, githubAvailable }: HeroProps) {
+  const latest = githubAvailable ? repositories[0] : undefined;
+  const StatusIcon = githubAvailable ? CheckCircle2 : AlertCircle;
 
   return (
     <section className="hero" id="top">
@@ -21,10 +30,10 @@ export default function Hero({ profile, repositories, totalStars }: HeroProps) {
           <span className="signal-dot" />
           <span>0xheycat / projects and public work</span>
           <span>·</span>
-          <span>updated from GitHub</span>
+          <span>{githubAvailable ? 'GitHub data available' : 'GitHub data temporarily unavailable'}</span>
         </div>
 
-        <p className="hero-command"><span>$</span> whoami</p>
+        <p className="hero-kicker">Independent developer · MCP · automation · web3</p>
         <h1>{site.title}</h1>
         <p className="hero-description">{site.description}</p>
 
@@ -36,23 +45,32 @@ export default function Hero({ profile, repositories, totalStars }: HeroProps) {
             className="button button-secondary"
             href={profile.html_url}
             target="_blank"
-            rel="noreferrer"
+            rel="me noreferrer"
           >
-            Open GitHub <ArrowUpRight size={15} aria-hidden="true" />
+            GitHub profile <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
 
-        <div className="hero-metrics" aria-label="GitHub profile metrics">
-          <div><strong>{profile.public_repos.toLocaleString()}</strong><span>public repos</span></div>
-          <div><strong>{totalStars.toLocaleString()}</strong><span>repo stars</span></div>
-          <div><strong>{profile.followers.toLocaleString()}</strong><span>followers</span></div>
+        <div className="hero-metrics" aria-label="Current public work information">
+          <div>
+            <strong>{githubAvailable ? profile.public_repos.toLocaleString() : '—'}</strong>
+            <span>public repositories</span>
+          </div>
+          <div>
+            <strong>{latest ? formatDate(latest.updated_at) : '—'}</strong>
+            <span>latest repository update</span>
+          </div>
+          <div>
+            <strong>{githubAvailable ? 'Live' : 'Paused'}</strong>
+            <span>GitHub data status</span>
+          </div>
         </div>
       </div>
 
-      <aside className="runtime-card" aria-label="Current public profile signal">
+      <aside className="runtime-card" aria-label="Current work">
         <div className="window-bar">
           <span className="window-dots"><i /><i /><i /></span>
-          <span>profile.status</span>
+          <span>current-work</span>
           <Terminal size={15} aria-hidden="true" />
         </div>
 
@@ -66,14 +84,21 @@ export default function Hero({ profile, repositories, totalStars }: HeroProps) {
         </div>
 
         <div className="runtime-lines">
-          <div><span>focus</span><strong>MCP and developer tooling</strong></div>
-          <div><span>process</span><strong>inspect → change → check</strong></div>
-          <div><span>recent</span><strong>{latest?.name ?? 'public repository activity'}</strong></div>
+          {site.currentFocus.map((focus, index) => (
+            <div key={focus}>
+              <span>focus {index + 1}</span>
+              <strong>{focus}</strong>
+            </div>
+          ))}
         </div>
 
-        <div className="runtime-status">
-          <CheckCircle2 size={16} aria-hidden="true" />
-          <span>Repository data loaded from GitHub</span>
+        <div className={`runtime-status ${githubAvailable ? '' : 'status-offline'}`}>
+          <StatusIcon size={16} aria-hidden="true" />
+          <span>
+            {githubAvailable
+              ? 'Repository information loaded from GitHub'
+              : 'Showing curated project information until GitHub responds'}
+          </span>
         </div>
       </aside>
     </section>

@@ -1,9 +1,25 @@
 import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
+import './refinements.css';
+import './mobile-audit.css';
+
+const geistSans = Geist({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-geist-sans',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-geist-mono',
+});
 
 const title = '0xheycat — Projects, Tools, and Public Work';
-const description = 'A public index of 0xheycat projects, MCP tooling, repository automation, Discord tools, and web3 experiments.';
+const description =
+  'A public index of 0xheycat projects, MCP tooling, repository automation, Discord tools, and web3 experiments.';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://heycatlabs.vercel.app';
 
 export const metadata: Metadata = {
@@ -14,7 +30,7 @@ export const metadata: Metadata = {
   authors: [{ name: '0xheycat', url: 'https://github.com/0xheycat' }],
   creator: '0xheycat',
   publisher: '0xheycat',
-  manifest: '/site.webmanifest',
+  manifest: '/manifest.webmanifest',
   robots: {
     index: true,
     follow: true,
@@ -22,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    type: 'website',
+    type: 'profile',
     siteName: 'HeyCatLabs',
     url: '/',
   },
@@ -58,7 +74,12 @@ const themeBootstrap = `
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      data-theme="dark"
+      suppressHydrationWarning
+    >
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         {children}

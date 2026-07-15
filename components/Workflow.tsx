@@ -30,7 +30,7 @@ export default function Workflow() {
       <SectionHeader
         index="02"
         eyebrow="Process"
-        title="A practical workflow for repository changes."
+        title="How repository changes are handled."
         description="Inspect first, make a focused change, run the relevant checks, and keep the result attached to the work."
       />
 
@@ -47,11 +47,11 @@ export default function Workflow() {
         <div className="code-window" aria-label="Repository workflow example">
           <div className="window-bar">
             <span className="window-dots"><i /><i /><i /></span>
-            <span>repository-check.ts</span>
+            <span>example.ts</span>
             <ShieldCheck size={15} aria-hidden="true" />
           </div>
           <div className="code-body">
-            <p><span className="code-comment">// example repository workflow</span></p>
+            <p><span className="code-comment">// a simplified repository change</span></p>
             <p><span className="code-key">const</span> result = <span className="code-fn">await</span> repo.<span className="code-fn">update</span>({'{'}</p>
             <p className="indent">scope: <span className="code-string">'focused-change'</span>,</p>
             <p className="indent">checks: [<span className="code-string">'typecheck'</span>, <span className="code-string">'build'</span>],</p>
