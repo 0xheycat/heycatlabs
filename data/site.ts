@@ -74,6 +74,26 @@ export const site = {
       capabilities: ['product direction', 'public identity', 'experiments'],
     },
   ],
+  capabilities: [
+    {
+      title: 'Agent infrastructure',
+      description:
+        'MCP servers and execution workflows for inspecting, building, verifying, and shipping technical work.',
+      icon: 'Bot' as const,
+    },
+    {
+      title: 'Product engineering',
+      description:
+        'Focused interfaces and dependable systems built around practical user flows.',
+      icon: 'Code2' as const,
+    },
+    {
+      title: 'Onchain experiments',
+      description:
+        'Wallet-native utilities, data products, and open experiments across crypto ecosystems.',
+      icon: 'Blocks' as const,
+    },
+  ],
   stack: [
     'TypeScript',
     'Next.js',
