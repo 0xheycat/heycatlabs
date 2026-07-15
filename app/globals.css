@@ -1,5 +1,7 @@
 :root {
   color-scheme: dark;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --bg: #0b0a08;
   --bg-soft: #12100c;
   --surface: #15130e;
