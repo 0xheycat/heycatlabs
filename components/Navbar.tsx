@@ -9,10 +9,10 @@ export default function Navbar() {
       </a>
 
       <nav className="site-nav" aria-label="Primary navigation">
-        <a href="#systems">Systems</a>
-        <a href="#workflow">Workflow</a>
+        <a href="#systems">Work</a>
+        <a href="#workflow">Process</a>
         <a href="#activity">Activity</a>
-        <a href="#connect">Connect</a>
+        <a href="#connect">Links</a>
       </nav>
 
       <div className="header-actions">

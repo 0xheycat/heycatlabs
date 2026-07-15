@@ -7,9 +7,9 @@ export default function Socials() {
     <section className="section connect-section" id="connect">
       <SectionHeader
         index="04"
-        eyebrow="Connect"
-        title="Source, updates, and onchain identity."
-        description="Three direct public profiles. Each one has a distinct purpose."
+        eyebrow="Links"
+        title="Profiles and places I use."
+        description="Code, short updates, community, builder credentials, and onchain profiles."
       />
 
       <div className="connect-grid">

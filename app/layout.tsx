@@ -2,9 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import './globals.css';
 
-const title = '0xheycat — Developer Systems and Agent Infrastructure';
-const description =
-  'The public developer hub for 0xheycat: MCP infrastructure, automation systems, open-source tools, and onchain product experiments.';
+const title = '0xheycat — Projects, Tools, and Public Work';
+const description = 'A public index of 0xheycat projects, MCP tooling, repository automation, Discord tools, and web3 experiments.';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://heycatlabs.vercel.app';
 
 export const metadata: Metadata = {
@@ -16,7 +15,10 @@ export const metadata: Metadata = {
   creator: '0xheycat',
   publisher: '0xheycat',
   manifest: '/site.webmanifest',
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     title,
     description,
@@ -37,8 +39,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: 'dark light',
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0b0a08' },
-    { media: '(prefers-color-scheme: light)', color: '#f3ecdc' },
+    { media: '(prefers-color-scheme: dark)', color: '#07090f' },
+    { media: '(prefers-color-scheme: light)', color: '#f7f8fb' },
   ],
 };
 

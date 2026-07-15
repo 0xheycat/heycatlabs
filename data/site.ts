@@ -1,30 +1,51 @@
-import { AtSign, Code2, Radio } from 'lucide-react';
+import { AtSign, Code2, Radio, Send } from 'lucide-react';
 
 export const site = {
   name: '0xheycat',
-  title: 'Developer systems for agents, teams, and onchain products.',
+  title: 'Tools, workflows, and experiments by 0xheycat.',
   description:
-    'I build MCP infrastructure, automation workflows, and focused product tools that move technical work from inspection to verified execution.',
+    'A public index of MCP projects, repository automation, Discord tooling, and web3 experiments. Updated as the work changes.',
   profiles: [
     {
       label: 'GitHub',
       handle: '@0xheycat',
       href: 'https://github.com/0xheycat',
-      detail: 'Source, systems, and active builds',
+      detail: 'Repositories and source code',
       icon: Code2,
     },
     {
       label: 'X',
       handle: '@0xheycat',
       href: 'https://x.com/0xheycat',
-      detail: 'Build notes and product direction',
+      detail: 'Short project updates',
       icon: AtSign,
     },
     {
       label: 'Farcaster',
-      handle: '@0xheycat',
-      href: 'https://warpcast.com/0xheycat',
-      detail: 'Onchain identity and conversations',
+      handle: '@heycat',
+      href: 'https://farcaster.xyz/heycat',
+      detail: 'Onchain profile and conversations',
+      icon: Radio,
+    },
+    {
+      label: 'Talent Protocol',
+      handle: 'builder profile',
+      href: 'https://talent.app/5877a3d8-8c10-43f3-aed5-a73e462b5bc6/',
+      detail: 'Builder credentials and activity',
+      icon: Code2,
+    },
+    {
+      label: 'Telegram',
+      handle: 'HaycatFAM',
+      href: 'https://t.me/HaycatFAM',
+      detail: 'Community chat',
+      icon: Send,
+    },
+    {
+      label: 'Zora',
+      handle: '@heycats',
+      href: 'https://zora.co/@heycats',
+      detail: 'Onchain media and releases',
       icon: Radio,
     },
   ],
@@ -37,8 +58,8 @@ export const site = {
       status: 'live',
       category: 'verification runtime',
       description:
-        'Runs install, typecheck, test, lint, and build gates in isolated workspaces with structured evidence for agent-driven development.',
-      capabilities: ['async jobs', 'isolated runtime', 'build evidence'],
+        'A verification service for running install, typecheck, test, lint, and build commands in isolated workspaces.',
+      capabilities: ['async jobs', 'isolated runtime', 'build results'],
     },
     {
       index: '02',
@@ -46,10 +67,10 @@ export const site = {
       repoNames: ['Purr-github-MCP', 'Purr-GitHub-MCP'],
       href: 'https://github.com/0xheycat/Purr-github-MCP',
       status: 'live',
-      category: 'repository execution',
+      category: 'repository operations',
       description:
-        'A controlled GitHub operations layer for inspecting repositories, applying patches, committing changes, and managing pull requests.',
-      capabilities: ['repository audit', 'safe commits', 'PR workflow'],
+        'GitHub operations for repository inspection, file updates, commits, and pull request workflows.',
+      capabilities: ['repository reads', 'file changes', 'PR workflow'],
     },
     {
       index: '03',
@@ -57,10 +78,10 @@ export const site = {
       repoNames: ['X-Discord-Builder'],
       href: 'https://github.com/0xheycat/X-Discord-Builder',
       status: 'building',
-      category: 'community automation',
+      category: 'Discord tooling',
       description:
-        'Blueprint-driven Discord server construction designed for reusable, auditable, and live agent execution workflows.',
-      capabilities: ['blueprints', 'live execution', 'Discord systems'],
+        'Discord server tooling built around reusable blueprints and controlled execution.',
+      capabilities: ['blueprints', 'server changes', 'Discord setup'],
     },
     {
       index: '04',
@@ -68,29 +89,26 @@ export const site = {
       repoNames: ['heycatlabs'],
       href: 'https://github.com/0xheycat/heycatlabs',
       status: 'active',
-      category: 'developer lab',
+      category: 'public index',
       description:
-        'The public home for 0xheycat projects, experiments, identity, and the systems being developed across MCP and web3.',
-      capabilities: ['product direction', 'public identity', 'experiments'],
+        'This website and public index for 0xheycat projects, profiles, and ongoing experiments.',
+      capabilities: ['project index', 'public profiles', 'experiments'],
     },
   ],
   capabilities: [
     {
-      title: 'Agent infrastructure',
-      description:
-        'MCP servers and execution workflows for inspecting, building, verifying, and shipping technical work.',
+      title: 'MCP projects',
+      description: 'Tools for repository operations and runtime verification.',
       icon: 'Bot' as const,
     },
     {
-      title: 'Product engineering',
-      description:
-        'Focused interfaces and dependable systems built around practical user flows.',
+      title: 'Product work',
+      description: 'Interfaces and utilities built around specific user flows.',
       icon: 'Code2' as const,
     },
     {
-      title: 'Onchain experiments',
-      description:
-        'Wallet-native utilities, data products, and open experiments across crypto ecosystems.',
+      title: 'Web3 experiments',
+      description: 'Wallet, identity, community, and onchain product research.',
       icon: 'Blocks' as const,
     },
   ],

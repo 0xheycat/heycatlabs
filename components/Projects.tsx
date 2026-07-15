@@ -14,9 +14,9 @@ export default function Projects({ repositories }: { repositories: GithubReposit
     <section className="section" id="systems">
       <SectionHeader
         index="01"
-        eyebrow="Systems"
-        title="Tools built around real execution."
-        description="A focused set of public systems for verification, repository operations, community infrastructure, and product experiments."
+        eyebrow="Work"
+        title="Selected work and ongoing experiments."
+        description="A small set of repositories covering verification, GitHub operations, Discord tooling, and this public project index."
       />
 
       <div className="systems-grid">
@@ -44,10 +44,10 @@ export default function Projects({ repositories }: { repositories: GithubReposit
                 <div>
                   <span><Star size={13} aria-hidden="true" />{repository?.stargazers_count ?? 0}</span>
                   <span><GitFork size={13} aria-hidden="true" />{repository?.forks_count ?? 0}</span>
-                  <span>{repository?.language ?? 'System'}</span>
+                  <span>{repository?.language ?? 'Project'}</span>
                 </div>
                 <a href={system.href} target="_blank" rel="noreferrer" aria-label={`Open ${system.name}`}>
-                  Open <ArrowUpRight size={15} aria-hidden="true" />
+                  Repository <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </footer>
             </article>
