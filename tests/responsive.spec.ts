@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const viewports = [
   { name: 'compact-zoom-equivalent', width: 320, height: 800 },
@@ -9,26 +9,54 @@ const viewports = [
   { name: 'desktop', width: 1440, height: 900 },
 ] as const;
 
+async function inspectOverflow(page: Page) {
+  return page.evaluate(() => {
+    const clientWidth = document.documentElement.clientWidth;
+    const scrollWidth = document.documentElement.scrollWidth;
+    const offenders = Array.from(document.querySelectorAll<HTMLElement>('body *'))
+      .map((element) => {
+        const rect = element.getBoundingClientRect();
+        return {
+          selector: `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}${
+            element.classList.length ? `.${Array.from(element.classList).join('.')}` : ''
+          }`,
+          left: Math.round(rect.left),
+          right: Math.round(rect.right),
+          width: Math.round(rect.width),
+        };
+      })
+      .filter(({ left, right, width }) => left < -1 || right > clientWidth + 1 || width > clientWidth + 1)
+      .slice(0, 16);
+
+    return { clientWidth, scrollWidth, offenders };
+  });
+}
+
 for (const viewport of viewports) {
   for (const colorScheme of ['dark', 'light'] as const) {
     test(`${viewport.name} ${colorScheme} has no horizontal overflow`, async ({ page }, testInfo) => {
-      await page.emulateMedia({ colorScheme });
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.goto('/');
-      await page.evaluate(async () => document.fonts.ready);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
+      await page.addStyleTag({
+        content: '*,*::before,*::after{animation:none!important;transition:none!important}',
+      });
 
-      const dimensions = await page.evaluate(() => ({
-        clientWidth: document.documentElement.clientWidth,
-        scrollWidth: document.documentElement.scrollWidth,
-      }));
-
-      expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+      const result = await inspectOverflow(page);
 
       await page.screenshot({
         path: testInfo.outputPath(`${viewport.name}-${colorScheme}.png`),
         fullPage: true,
         animations: 'disabled',
       });
+
+      expect(
+        result.scrollWidth,
+        `Overflow elements:\n${JSON.stringify(result.offenders, null, 2)}`,
+      ).toBeLessThanOrEqual(result.clientWidth);
     });
   }
 }
@@ -47,11 +75,10 @@ for (const path of ['/work/purr-verify', '/work/purr-github']) {
     await page.goto(path);
     await expect(page.locator('h1')).toBeVisible();
 
-    const dimensions = await page.evaluate(() => ({
-      clientWidth: document.documentElement.clientWidth,
-      scrollWidth: document.documentElement.scrollWidth,
-    }));
-
-    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+    const result = await inspectOverflow(page);
+    expect(
+      result.scrollWidth,
+      `Overflow elements:\n${JSON.stringify(result.offenders, null, 2)}`,
+    ).toBeLessThanOrEqual(result.clientWidth);
   });
 }
