@@ -1,53 +1,58 @@
-import { ArrowUpRight, Code2, GitFork, Star } from 'lucide-react';
+import { ArrowUpRight, GitFork, Star } from 'lucide-react';
+import { site } from '@/data/site';
 import type { GithubRepository } from '@/lib/github';
 import SectionHeader from './SectionHeader';
 
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' }).format(new Date(value));
+function findRepository(repositories: GithubRepository[], names: readonly string[]) {
+  return repositories.find((repository) =>
+    names.some((name) => name.toLowerCase() === repository.name.toLowerCase()),
+  );
 }
 
 export default function Projects({ repositories }: { repositories: GithubRepository[] }) {
   return (
-    <section className="section" id="work">
-      <div className="section-panel">
-        <SectionHeader
-          eyebrow="Work"
-          title="Recent repositories and active experiments"
-          description="Live GitHub data is used when available, with graceful fallback when the API is rate-limited."
-        />
+    <section className="section" id="systems">
+      <SectionHeader
+        index="01"
+        eyebrow="Systems"
+        title="Tools built around real execution."
+        description="A focused set of public systems for verification, repository operations, community infrastructure, and product experiments."
+      />
 
-        {!repositories.length ? (
-          <div className="empty-state">
-            <Code2 size={22} aria-hidden="true" />
-            <p>Repository data is temporarily unavailable. The work is still available directly on GitHub.</p>
-            <a href="https://github.com/0xheycat?tab=repositories" target="_blank" rel="noreferrer">Browse repositories <ArrowUpRight size={15} /></a>
-          </div>
-        ) : (
-          <div className="project-grid">
-            {repositories.map((repository, index) => (
-              <article className="project-card" key={repository.id}>
-                <div className="project-card-top">
-                  <span className="project-index">0{index + 1}</span>
-                  <a href={repository.html_url} target="_blank" rel="noreferrer" aria-label={`Open ${repository.name} on GitHub`}>
-                    <ArrowUpRight size={19} aria-hidden="true" />
-                  </a>
-                </div>
+      <div className="systems-grid">
+        {site.systems.map((system) => {
+          const repository = findRepository(repositories, system.repoNames);
+
+          return (
+            <article className="system-card" key={system.name}>
+              <div className="system-topline">
+                <span className="system-index">{system.index}</span>
+                <span className={`status status-${system.status}`}>{system.status}</span>
+              </div>
+
+              <div className="system-copy">
+                <p>{system.category}</p>
+                <h3>{system.name}</h3>
+                <span>{system.description}</span>
+              </div>
+
+              <div className="system-capabilities">
+                {system.capabilities.map((capability) => <span key={capability}>{capability}</span>)}
+              </div>
+
+              <footer className="system-footer">
                 <div>
-                  <h3>{repository.name}</h3>
-                  <p>{repository.description || 'Open-source work and active experiments from 0xheycat.'}</p>
+                  <span><Star size={13} aria-hidden="true" />{repository?.stargazers_count ?? 0}</span>
+                  <span><GitFork size={13} aria-hidden="true" />{repository?.forks_count ?? 0}</span>
+                  <span>{repository?.language ?? 'System'}</span>
                 </div>
-                <footer className="project-meta">
-                  <div>
-                    {repository.language && <span className="language"><i />{repository.language}</span>}
-                    <span><Star size={14} aria-hidden="true" />{repository.stargazers_count}</span>
-                    <span><GitFork size={14} aria-hidden="true" />{repository.forks_count}</span>
-                  </div>
-                  <time dateTime={repository.updated_at}>{formatDate(repository.updated_at)}</time>
-                </footer>
-              </article>
-            ))}
-          </div>
-        )}
+                <a href={system.href} target="_blank" rel="noreferrer" aria-label={`Open ${system.name}`}>
+                  Open <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </footer>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

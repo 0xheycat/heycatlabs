@@ -1,51 +1,79 @@
-import { ArrowDown, ArrowUpRight, Code2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, CheckCircle2, Terminal } from 'lucide-react';
 import { site } from '@/data/site';
-import type { GithubProfile } from '@/lib/github';
+import type { GithubProfile, GithubRepository } from '@/lib/github';
 
 type HeroProps = {
   profile: GithubProfile;
-  stars: number;
+  repositories: GithubRepository[];
+  totalStars: number;
 };
 
-export default function Hero({ profile, stars }: HeroProps) {
-  const stats = [
-    { value: profile.public_repos, label: 'public repos' },
-    { value: stars, label: 'repo stars' },
-    { value: profile.followers, label: 'followers' },
-  ];
+export default function Hero({ profile, repositories, totalStars }: HeroProps) {
+  const latest = repositories[0];
 
   return (
     <section className="hero" id="top">
-      <div className="hero-copy">
-        <div className="availability"><span /> Building in public</div>
-        <p className="hero-kicker">Independent developer · Web3 · Agent tooling</p>
+      <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
+      <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
+
+      <div className="hero-main">
+        <div className="issue-line">
+          <span className="signal-dot" />
+          <span>0xheycat / public systems index</span>
+          <span>·</span>
+          <span>building in public</span>
+        </div>
+
+        <p className="hero-command"><span>$</span> whoami</p>
         <h1>{site.title}</h1>
         <p className="hero-description">{site.description}</p>
+
         <div className="hero-actions">
-          <a className="button button-primary" href="#work">
-            Explore the work <ArrowDown size={17} aria-hidden="true" />
+          <a className="button button-primary" href="#systems">
+            Explore systems <ArrowDown size={16} aria-hidden="true" />
           </a>
-          <a className="button button-secondary" href={profile.html_url} target="_blank" rel="noreferrer">
-            <Code2 size={17} aria-hidden="true" /> GitHub profile <ArrowUpRight size={15} aria-hidden="true" />
+          <a
+            className="button button-secondary"
+            href={profile.html_url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View source <ArrowUpRight size={15} aria-hidden="true" />
           </a>
+        </div>
+
+        <div className="hero-metrics" aria-label="GitHub profile metrics">
+          <div><strong>{profile.public_repos.toLocaleString()}</strong><span>public repositories</span></div>
+          <div><strong>{totalStars.toLocaleString()}</strong><span>repository stars</span></div>
+          <div><strong>{profile.followers.toLocaleString()}</strong><span>GitHub followers</span></div>
         </div>
       </div>
 
-      <aside className="identity-card" aria-label="0xheycat GitHub summary">
-        <div className="identity-topline"><span>Identity</span><span className="live-dot">live</span></div>
-        <div className="identity-person">
-          <img src={profile.avatar_url} alt="0xheycat GitHub avatar" width="72" height="72" />
-          <div><strong>@{profile.login}</strong><span>developer / builder</span></div>
+      <aside className="runtime-card" aria-label="Current runtime signal">
+        <div className="window-bar">
+          <span className="window-dots"><i /><i /><i /></span>
+          <span>runtime.signal</span>
+          <Terminal size={15} aria-hidden="true" />
         </div>
-        <div className="identity-stats">
-          {stats.map((stat) => (
-            <div key={stat.label}><strong>{stat.value.toLocaleString()}</strong><span>{stat.label}</span></div>
-          ))}
+
+        <div className="runtime-profile">
+          <img src={profile.avatar_url} alt="0xheycat GitHub avatar" width="64" height="64" />
+          <div>
+            <span className="runtime-label">operator</span>
+            <strong>@{profile.login}</strong>
+            <small>{profile.bio ?? 'Developer systems, automation, and product tooling.'}</small>
+          </div>
         </div>
-        <div className="identity-terminal" aria-label="Current focus">
-          <span className="prompt">$</span>
-          <span>shipping practical agent infrastructure</span>
-          <i aria-hidden="true" />
+
+        <div className="runtime-lines">
+          <div><span>focus</span><strong>MCP infrastructure</strong></div>
+          <div><span>mode</span><strong>inspect → build → verify</strong></div>
+          <div><span>latest</span><strong>{latest?.name ?? 'public repository activity'}</strong></div>
+        </div>
+
+        <div className="runtime-status">
+          <CheckCircle2 size={16} aria-hidden="true" />
+          <span>Public work indexed from GitHub</span>
         </div>
       </aside>
     </section>
