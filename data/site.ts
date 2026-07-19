@@ -52,6 +52,14 @@ export const site = {
       icon: Send,
     },
     {
+      label: 'Discord',
+      handle: 'HeyCatLabs',
+      href: 'https://discord.gg/kemKpYTNKp',
+      detail: 'Builder community and project discussion',
+      group: 'secondary' as const,
+      icon: Radio,
+    },
+    {
       label: 'Zora',
       handle: '@heycats',
       href: 'https://zora.co/@heycats',
