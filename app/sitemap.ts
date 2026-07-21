@@ -19,5 +19,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    {
+      url: `${siteUrl}/work/pursr`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${siteUrl}/work/isometric-game-skills`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${siteUrl}/work/base-checker`,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
   ];
 }

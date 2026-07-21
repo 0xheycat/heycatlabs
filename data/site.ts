@@ -117,6 +117,42 @@ export const site = {
         'This website and public index for 0xheycat projects, profiles, and ongoing experiments.',
       capabilities: ['project index', 'public profiles', 'experiments'],
     },
+    {
+      index: '05',
+      name: 'Pursr',
+      repoNames: ['pursr'],
+      href: 'https://github.com/0xheycat/pursr',
+      caseStudyHref: '/work/pursr',
+      status: 'live',
+      category: 'visual QA',
+      description:
+        'Browser capture, visual regression, accessibility auditing, reports, and persistent MCP sessions for coding agents.',
+      capabilities: ['visual diff', 'browser MCP', 'accessibility'],
+    },
+    {
+      index: '06',
+      name: 'Isometric Game Skills',
+      repoNames: ['isometric-game-skills'],
+      href: 'https://github.com/0xheycat/isometric-game-skills',
+      caseStudyHref: '/work/isometric-game-skills',
+      status: 'active',
+      category: 'agent skills',
+      description:
+        'Reusable agent skills for isometric art pipelines, game math, rendering, gameplay systems, and asset automation.',
+      capabilities: ['agent skills', 'game tooling', 'live demo'],
+    },
+    {
+      index: '07',
+      name: 'Base Checker',
+      repoNames: ['baseairdrop'],
+      href: 'https://github.com/0xheycat/baseairdrop',
+      caseStudyHref: '/work/base-checker',
+      status: 'live',
+      category: 'onchain utility',
+      description:
+        'A Farcaster mini app for Base wallet activity scoring and transparent hypothetical allocation simulations.',
+      capabilities: ['wallet scoring', 'Base data', 'Farcaster'],
+    },
   ],
   capabilities: [
     {

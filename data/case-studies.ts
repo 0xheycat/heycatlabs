@@ -96,4 +96,130 @@ export const caseStudies = {
       },
     ],
   },
+  pursr: {
+    title: 'Pursr',
+    category: 'Visual QA and browser tooling',
+    status: 'Live',
+    summary:
+      'A visual QA toolkit for browser capture, accessibility audits, screenshot diffing, persistent browser sessions, and agent-driven inspection through MCP.',
+    repository: 'https://github.com/0xheycat/pursr',
+    sections: [
+      {
+        title: 'Why it exists',
+        paragraphs: [
+          'Browser review often requires separate tools for screenshots, visual regression, accessibility checks, interaction diagnostics, and reports.',
+          'Pursr brings those workflows into one CLI, library, and MCP server so developers and coding agents can inspect the same rendered evidence.',
+        ],
+      },
+      {
+        title: 'Current scope',
+        paragraphs: [
+          'The project drives a locally installed Chromium-family browser through Playwright and keeps browser installation under the operator’s control.',
+        ],
+        items: [
+          'Multi-viewport screenshots and visual baselines',
+          'Pixel diffs and batched visual sweeps',
+          'Accessibility audits with highlighted evidence',
+          'Persistent MCP browser sessions and direct image responses',
+          'HTML, CI, and PDF reporting',
+        ],
+      },
+      {
+        title: 'How it is used',
+        paragraphs: [
+          'A developer can use the CLI for repeatable capture plans or attach an agent through MCP for inspect, act, screenshot, diagnose, and verify loops.',
+        ],
+      },
+      {
+        title: 'Status',
+        paragraphs: [
+          'Pursr is published as a public Node.js package and remains under active development around visual operator workflows, browser diagnostics, and reusable QA evidence.',
+        ],
+      },
+    ],
+  },
+  isometricGameSkills: {
+    title: 'Isometric Game Agent Skills',
+    category: 'Agent skills and game development',
+    status: 'Active',
+    summary:
+      'An open toolkit of agent-ready skills covering isometric art pipelines, grid math, rendering, pathfinding, sprites, terrain, and asset automation.',
+    repository: 'https://github.com/0xheycat/isometric-game-skills',
+    sections: [
+      {
+        title: 'Why it exists',
+        paragraphs: [
+          'General coding agents frequently miss the visual and mathematical constraints that make isometric worlds align, render, and perform correctly.',
+          'The repository records those workflows as reusable SKILL.md modules instead of relying on one-off prompts.',
+        ],
+      },
+      {
+        title: 'Current scope',
+        paragraphs: [
+          'The collection connects asset generation, asset processing, rendering, gameplay systems, and shipping checks into one documented pipeline.',
+        ],
+        items: [
+          'ComfyUI art direction and asset generation workflows',
+          'Seamless terrain, sprite, atlas, and autotiling guidance',
+          'Tested isometric grid math and Canvas2D rendering references',
+          'Pathfinding, picking, camera, and depth-sorting skills',
+          'A dependency-free interactive browser demo',
+        ],
+      },
+      {
+        title: 'How it is used',
+        paragraphs: [
+          'Developers copy the relevant skill into Claude Code, Cursor, Codex, or another compatible agent environment and load only the workflow needed for the current task.',
+        ],
+      },
+      {
+        title: 'Status',
+        paragraphs: [
+          'The public repository includes validated skills, examples, tests, a live GitHub Pages demo, and an MIT license.',
+        ],
+      },
+    ],
+  },
+  baseChecker: {
+    title: 'Base Checker',
+    category: 'Onchain wallet utility',
+    status: 'Live',
+    summary:
+      'An unofficial Farcaster mini app that scores Base wallet activity and lets users explore transparent hypothetical airdrop-allocation models.',
+    repository: 'https://github.com/0xheycat/baseairdrop',
+    sections: [
+      {
+        title: 'Why it exists',
+        paragraphs: [
+          'Wallet activity is difficult to interpret from raw transaction history alone. Base Checker turns several onchain metrics into a readable activity score.',
+          'The allocation model is explicitly hypothetical and is presented as a configurable simulation rather than an official eligibility claim.',
+        ],
+      },
+      {
+        title: 'Current scope',
+        paragraphs: [
+          'The application reads Base network activity and combines transaction count, active days, contract interactions, and balance into a weighted score.',
+        ],
+        items: [
+          'Base wallet activity scoring',
+          'Blockscout-powered onchain data',
+          'Configurable allocation assumptions',
+          'Farcaster mini app integration',
+          'Mobile-first results and sharing flow',
+        ],
+      },
+      {
+        title: 'How it is used',
+        paragraphs: [
+          'A user supplies or connects a Base address, reviews the measured activity, and adjusts the simulation assumptions to understand how the illustrative estimate changes.',
+        ],
+      },
+      {
+        title: 'Status',
+        paragraphs: [
+          'The application is live on Vercel. It is not affiliated with Base or Coinbase and does not claim that a token or official airdrop exists.',
+        ],
+      },
+    ],
+  },
 } satisfies Record<string, CaseStudy>;
