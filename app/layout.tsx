@@ -20,10 +20,13 @@ const geistMono = Geist_Mono({
 const title = '0xheycat — Projects, Tools, and Public Work';
 const description =
   'A public index of 0xheycat projects, MCP tooling, repository automation, Discord tools, and web3 experiments.';
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://heycatlabs.vercel.app';
+const siteUrl = 'https://0xheycat.xyz';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: '/',
+  },
   title,
   description,
   applicationName: 'HeyCatLabs',

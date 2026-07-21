@@ -9,7 +9,7 @@ import Workflow from '@/components/Workflow';
 import { site } from '@/data/site';
 import { getGithubProfile, getGithubRepositories } from '@/lib/github';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://heycatlabs.vercel.app';
+const siteUrl = 'https://0xheycat.xyz';
 
 export default async function Home() {
   const [profileResult, repositoryResult] = await Promise.all([
