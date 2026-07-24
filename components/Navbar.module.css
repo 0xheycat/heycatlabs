@@ -1,0 +1,151 @@
+@layer components {
+  .siteHeader {
+    position: sticky;
+    top: 14px;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+    width: calc(100% - 40px);
+    max-width: var(--max);
+    margin-inline: auto;
+    margin-top: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.18);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.94rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .wordmark > span:first-child {
+    color: var(--accent);
+  }
+
+  .wordmark > span:nth-child(2) {
+    color: var(--muted);
+  }
+
+  .wordmark i {
+    width: 7px;
+    height: 15px;
+    margin-left: 5px;
+    background: var(--accent);
+    animation: blink 1.15s steps(2, start) infinite;
+  }
+
+  .siteNav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .siteNav a {
+    position: relative;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .siteNav a::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -7px;
+    left: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease;
+  }
+
+  .siteNav a:hover {
+    color: var(--text);
+  }
+
+  .siteNav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .headerActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .headerLink {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 7px;
+    padding: 0 13px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .headerLink:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @media (max-width: 1040px) {
+    .siteNav {
+      display: none;
+    }
+
+    .siteHeader {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .siteHeader {
+      width: calc(100% - 24px);
+      top: 9px;
+      padding: 8px;
+    }
+
+    .headerLink {
+      display: none;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .siteHeader {
+      width: calc(100% - 18px);
+    }
+
+    .wordmark {
+      font-size: 0.82rem;
+    }
+  }
+}
+
+@layer responsive {
+  @media (max-width: 380px) {
+    .siteHeader {
+      gap: 8px;
+    }
+
+    .wordmark > span:nth-child(2) {
+      display: none;
+    }
+  }
+}
