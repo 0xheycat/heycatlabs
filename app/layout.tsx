@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
 });
 
-const title = '0xheycat — Projects, Tools, and Public Work';
+const title = '0xheycat — MCP Servers, AI Agent Tools & Web3 Experiments';
 const description =
-  'A public index of 0xheycat projects, MCP tooling, repository automation, Discord tools, and web3 experiments.';
+  'Open-source MCP servers, AI agent tooling, browser and visual QA, GitHub automation, Discord tooling, and web3 experiments by 0xheycat (HeyCatLabs).';
 const siteUrl = 'https://0xheycat.xyz';
 
 export const metadata: Metadata = {
@@ -33,6 +33,20 @@ export const metadata: Metadata = {
   authors: [{ name: '0xheycat', url: 'https://github.com/0xheycat' }],
   creator: '0xheycat',
   publisher: '0xheycat',
+  keywords: [
+    'MCP server',
+    'Model Context Protocol',
+    'AI agent tools',
+    'GitHub MCP server',
+    'browser automation',
+    'visual QA',
+    'accessibility audit',
+    'Discord automation',
+    'web3 tools',
+    'Base airdrop checker',
+    '0xheycat',
+    'HeyCatLabs',
+  ],
   manifest: '/manifest.webmanifest',
   robots: {
     index: true,

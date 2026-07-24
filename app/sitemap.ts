@@ -1,38 +1,26 @@
 import type { MetadataRoute } from 'next';
-
-const siteUrl = 'https://0xheycat.xyz';
+import { site } from '@/data/site';
+import { SITE_URL } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date();
+
+  const workPages: MetadataRoute.Sitemap = site.systems
+    .filter((system) => Boolean(system.caseStudyHref))
+    .map((system) => ({
+      url: `${SITE_URL}${system.caseStudyHref}`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    }));
+
   return [
     {
-      url: siteUrl,
+      url: SITE_URL,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 1,
     },
-    {
-      url: `${siteUrl}/work/purr-verify`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/work/purr-github`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/work/pursr`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/work/isometric-game-skills`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/work/base-checker`,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
+    ...workPages,
   ];
 }
