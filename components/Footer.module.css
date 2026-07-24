@@ -1,0 +1,30 @@
+@layer components {
+  .footer {
+    width: calc(100% - 40px);
+    max-width: var(--max);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px 0 46px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  @media (max-width: 640px) {
+    .footer {
+      width: calc(100% - 24px);
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .footer {
+      width: calc(100% - 18px);
+    }
+  }
+}
