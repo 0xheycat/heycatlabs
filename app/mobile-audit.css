@@ -1,3 +1,4 @@
+@layer responsive {
 /* Browser-tested sizing guardrails. Keep after the main visual layers. */
 .stack-rail {
   contain: inline-size paint;
@@ -131,4 +132,5 @@
   .connect-icon {
     grid-column: 1 / -1;
   }
+}
 }
