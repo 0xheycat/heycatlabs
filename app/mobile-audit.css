@@ -1,22 +1,10 @@
 @layer responsive {
 /* Browser-tested sizing guardrails. Keep after the main visual layers. */
-.runtime-card,
-.code-window,
 .activity-feed,
 .system-card,
 .connect-grid > a,
 .metric-stack article {
   max-width: 100%;
-}
-
-.window-bar {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-}
-
-.window-bar > span:nth-child(2) {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .system-footer,
@@ -25,34 +13,9 @@
   flex-wrap: wrap;
 }
 
-.code-body {
-  max-width: 100%;
-}
-
 @media (max-width: 820px) {
-  .hero-orbit {
-    display: none;
-  }
-
-  .hero-metrics,
   .metric-stack {
     grid-template-columns: 1fr;
-  }
-
-  .hero-metrics {
-    gap: 12px;
-    margin-top: 44px;
-  }
-
-  .hero-metrics div {
-    display: grid;
-    grid-template-columns: minmax(96px, auto) minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
-  }
-
-  .hero-metrics span {
-    margin-top: 0;
   }
 
   .system-footer {
@@ -64,51 +27,15 @@
     width: 100%;
     justify-content: flex-start;
   }
-
-  .terminal-output p {
-    grid-template-columns: auto minmax(48px, 70px) minmax(0, 1fr);
-  }
-
-  .runtime-lines div {
-    grid-template-columns: minmax(70px, 84px) minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 640px) {
-  .hero-metrics div,
-  .runtime-lines div {
-    grid-template-columns: 1fr;
-    gap: 5px;
-  }
-
-  .runtime-profile {
-    min-width: 0;
-  }
-
-  .runtime-profile > div {
-    min-width: 0;
-  }
-
-  .terminal-output p {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .terminal-output strong {
-    grid-column: 2;
-  }
-
   .connect-grid > a {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
 }
 
 @media (max-width: 380px) {
-  .runtime-profile img {
-    width: 52px;
-    height: 52px;
-    flex-basis: 52px;
-  }
-
   .connect-grid > a {
     grid-template-columns: 1fr auto;
   }

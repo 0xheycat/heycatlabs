@@ -8,24 +8,6 @@
   outline: none;
 }
 
-.hero-kicker {
-  margin: 0 0 18px;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: clamp(0.78rem, 1.2vw, 0.92rem);
-  letter-spacing: 0.045em;
-}
-
-.hero-metrics strong {
-  font-size: clamp(1rem, 1.7vw, 1.45rem);
-  line-height: 1.25;
-}
-
-.runtime-status.status-offline {
-  background: rgb(from var(--accent) r g b / 0.08);
-  color: var(--accent);
-}
-
 .connect-group-label span,
 .case-study-label,
 .case-study-back,

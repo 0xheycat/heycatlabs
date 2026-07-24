@@ -1,5 +1,6 @@
 import { Check, CircleDot, GitPullRequestArrow, ShieldCheck } from 'lucide-react';
 import SectionHeader from './SectionHeader';
+import styles from './Workflow.module.css';
 
 const steps = [
   {
@@ -26,7 +27,7 @@ const steps = [
 
 export default function Workflow() {
   return (
-    <section className="section workflow-section" id="workflow">
+    <section className={`section ${styles.workflowSection}`} id="workflow">
       <SectionHeader
         index="02"
         eyebrow="Process"
@@ -34,8 +35,8 @@ export default function Workflow() {
         description="Inspect first, make a focused change, run the relevant checks, and keep the result attached to the work."
       />
 
-      <div className="workflow-layout">
-        <div className="workflow-steps">
+      <div className={styles.workflowLayout}>
+        <div className={styles.workflowSteps}>
           {steps.map((step) => (
             <article key={step.title}>
               <span>{step.number}</span>
@@ -44,21 +45,21 @@ export default function Workflow() {
           ))}
         </div>
 
-        <div className="code-window" aria-label="Repository workflow example">
-          <div className="window-bar">
-            <span className="window-dots"><i /><i /><i /></span>
+        <div className={styles.codeWindow} aria-label="Repository workflow example">
+          <div className={styles.windowBar}>
+            <span className={styles.windowDots}><i /><i /><i /></span>
             <span>example.ts</span>
             <ShieldCheck size={15} aria-hidden="true" />
           </div>
-          <div className="code-body">
-            <p><span className="code-comment">// a simplified repository change</span></p>
-            <p><span className="code-key">const</span> result = <span className="code-fn">await</span> repo.<span className="code-fn">update</span>({'{'}</p>
-            <p className="indent">scope: <span className="code-string">'focused-change'</span>,</p>
-            <p className="indent">checks: [<span className="code-string">'typecheck'</span>, <span className="code-string">'build'</span>],</p>
-            <p className="indent">recordResults: <span className="code-key">true</span>,</p>
+          <div className={styles.codeBody}>
+            <p><span className={styles.codeComment}>// a simplified repository change</span></p>
+            <p><span className={styles.codeKey}>const</span> result = <span className={styles.codeFn}>await</span> repo.<span className={styles.codeFn}>update</span>({'{'}</p>
+            <p className={styles.indent}>scope: <span className={styles.codeString}>'focused-change'</span>,</p>
+            <p className={styles.indent}>checks: [<span className={styles.codeString}>'typecheck'</span>, <span className={styles.codeString}>'build'</span>],</p>
+            <p className={styles.indent}>recordResults: <span className={styles.codeKey}>true</span>,</p>
             <p>{'}'});</p>
           </div>
-          <div className="terminal-output">
+          <div className={styles.terminalOutput}>
             <p><CircleDot size={14} aria-hidden="true" /><span>inspect</span><strong>repository read</strong></p>
             <p><GitPullRequestArrow size={14} aria-hidden="true" /><span>change</span><strong>files committed</strong></p>
             <p><Check size={14} aria-hidden="true" /><span>check</span><strong>build passed</strong></p>

@@ -1,6 +1,7 @@
 import { AlertCircle, ArrowDown, ArrowUpRight, CheckCircle2, Terminal } from 'lucide-react';
 import { site } from '@/data/site';
 import type { GithubProfile, GithubRepository } from '@/lib/github';
+import styles from './Hero.module.css';
 
 type HeroProps = {
   profile: GithubProfile;
@@ -21,23 +22,23 @@ export default function Hero({ profile, repositories, githubAvailable }: HeroPro
   const StatusIcon = githubAvailable ? CheckCircle2 : AlertCircle;
 
   return (
-    <section className="hero" id="top">
-      <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
-      <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
+    <section className={styles.hero} id="top">
+      <div className={`${styles.heroOrbit} ${styles.heroOrbitOne}`} aria-hidden="true" />
+      <div className={`${styles.heroOrbit} ${styles.heroOrbitTwo}`} aria-hidden="true" />
 
-      <div className="hero-main">
-        <div className="issue-line">
-          <span className="signal-dot" />
+      <div className={styles.heroMain}>
+        <div className={styles.issueLine}>
+          <span className={styles.signalDot} />
           <span>0xheycat / projects and public work</span>
           <span>·</span>
           <span>{githubAvailable ? 'GitHub data available' : 'GitHub data temporarily unavailable'}</span>
         </div>
 
-        <p className="hero-kicker">Independent developer · MCP · automation · web3</p>
+        <p className={styles.heroKicker}>Independent developer · MCP · automation · web3</p>
         <h1>{site.title}</h1>
-        <p className="hero-description">{site.description}</p>
+        <p className={styles.heroDescription}>{site.description}</p>
 
-        <div className="hero-actions">
+        <div className={styles.heroActions}>
           <a className="button button-primary" href="#systems">
             View work <ArrowDown size={16} aria-hidden="true" />
           </a>
@@ -51,7 +52,7 @@ export default function Hero({ profile, repositories, githubAvailable }: HeroPro
           </a>
         </div>
 
-        <div className="hero-metrics" aria-label="Current public work information">
+        <div className={styles.heroMetrics} aria-label="Current public work information">
           <div>
             <strong>{githubAvailable ? profile.public_repos.toLocaleString() : '—'}</strong>
             <span>public repositories</span>
@@ -67,23 +68,23 @@ export default function Hero({ profile, repositories, githubAvailable }: HeroPro
         </div>
       </div>
 
-      <aside className="runtime-card" aria-label="Current work">
-        <div className="window-bar">
-          <span className="window-dots"><i /><i /><i /></span>
+      <aside className={styles.runtimeCard} aria-label="Current work">
+        <div className={styles.windowBar}>
+          <span className={styles.windowDots}><i /><i /><i /></span>
           <span>current-work</span>
           <Terminal size={15} aria-hidden="true" />
         </div>
 
-        <div className="runtime-profile">
+        <div className={styles.runtimeProfile}>
           <img src={profile.avatar_url} alt="0xheycat GitHub avatar" width="64" height="64" />
           <div>
-            <span className="runtime-label">profile</span>
+            <span className={styles.runtimeLabel}>profile</span>
             <strong>@{profile.login}</strong>
             <small>{profile.bio ?? 'MCP projects, repository tooling, and web3 experiments.'}</small>
           </div>
         </div>
 
-        <div className="runtime-lines">
+        <div className={styles.runtimeLines}>
           {site.currentFocus.map((focus, index) => (
             <div key={focus}>
               <span>focus {index + 1}</span>
@@ -92,7 +93,7 @@ export default function Hero({ profile, repositories, githubAvailable }: HeroPro
           ))}
         </div>
 
-        <div className={`runtime-status ${githubAvailable ? '' : 'status-offline'}`}>
+        <div className={`${styles.runtimeStatus} ${githubAvailable ? '' : styles.statusOffline}`}>
           <StatusIcon size={16} aria-hidden="true" />
           <span>
             {githubAvailable
