@@ -1,0 +1,38 @@
+@layer components {
+  .pageShell {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  .progressLine {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--cyan), transparent 82%);
+  }
+
+  .skipLink {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 200;
+    padding: 10px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    transform: translateY(-150%);
+    transition: transform 160ms ease;
+  }
+
+  .skipLink:focus {
+    transform: translateY(0);
+  }
+}

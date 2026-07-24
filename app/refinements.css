@@ -1,25 +1,4 @@
 @layer components {
-.skip-link {
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  z-index: 200;
-  padding: 10px 14px;
-  border: 1px solid var(--accent);
-  border-radius: 4px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  transform: translateY(-150%);
-  transition: transform 160ms ease;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
 :where(a, button):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;

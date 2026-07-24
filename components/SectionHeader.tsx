@@ -1,3 +1,5 @@
+import styles from "./SectionHeader.module.css";
+
 type SectionHeaderProps = {
   eyebrow: string;
   title: string;
@@ -14,14 +16,14 @@ export default function SectionHeader({
   index,
 }: SectionHeaderProps) {
   return (
-    <div className="section-header">
-      <div className="section-marker">
+    <div className={styles.sectionHeader}>
+      <div className={styles.sectionMarker}>
         {index ? <span>{index}</span> : null}
         <p>{eyebrow}</p>
       </div>
       <div>
         <h2 id={id}>{title}</h2>
-        {description ? <p className="section-description">{description}</p> : null}
+        {description ? <p className={styles.sectionDescription}>{description}</p> : null}
       </div>
     </div>
   );

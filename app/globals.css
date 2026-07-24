@@ -128,22 +128,6 @@ a {
   color: var(--bg);
 }
 
-.page-shell {
-  position: relative;
-  min-height: 100vh;
-  overflow-x: clip;
-}
-
-.progress-line {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 100;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--cyan), transparent 82%);
-}
-
 .site-header,
 .hero,
 .section {
@@ -322,7 +306,6 @@ a {
 
 .issue-line,
 .hero-command,
-.section-marker,
 .runtime-label,
 .system-index,
 .status,
@@ -613,49 +596,6 @@ a {
 
 .section {
   padding: 116px 0;
-}
-
-.section-header {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 760px);
-  gap: 34px;
-  align-items: start;
-  margin-bottom: 52px;
-}
-
-.section-marker {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding-top: 8px;
-  color: var(--accent);
-  font-size: 0.72rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.section-marker span {
-  color: var(--muted);
-}
-
-.section-marker p {
-  margin: 0;
-}
-
-.section-header h2 {
-  margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.75rem, 5vw, 5.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.055em;
-}
-
-.section-description {
-  max-width: 670px;
-  margin: 22px 0 0;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.7;
 }
 
 .systems-grid {
@@ -1146,15 +1086,6 @@ a {
   .connect-grid {
     grid-template-columns: 1fr;
   }
-
-  .section-header {
-    grid-template-columns: 1fr;
-    gap: 17px;
-  }
-
-  .section-marker {
-    padding-top: 0;
-  }
 }
 
 @media (max-width: 640px) {
@@ -1227,14 +1158,6 @@ a {
 
   .section {
     padding: 82px 0;
-  }
-
-  .section-header {
-    margin-bottom: 36px;
-  }
-
-  .section-header h2 {
-    font-size: clamp(2.55rem, 12vw, 4rem);
   }
 
   .system-card {
@@ -1343,7 +1266,6 @@ body {
 .header-link,
 .issue-line,
 .hero-command,
-.section-marker,
 .runtime-label,
 .system-index,
 .status,
@@ -1392,18 +1314,6 @@ body {
   padding-block: 96px;
 }
 
-.section-header h2 {
-  font-family: var(--font-mono);
-  font-size: clamp(2.1rem, 3.8vw, 4rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.045em;
-}
-
-.section-description {
-  font-size: 0.96rem;
-}
-
 .system-card {
   min-height: 380px;
 }
@@ -1436,7 +1346,6 @@ body {
 
   @media (max-width: 640px) {
     .hero h1 { font-size: clamp(2.45rem, 12.5vw, 3.9rem); line-height: 1.04; }
-    .section-header h2 { font-size: clamp(2rem, 9.5vw, 3.15rem); }
     .connect-grid { grid-template-columns: 1fr; }
   }
 }

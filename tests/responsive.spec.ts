@@ -64,7 +64,7 @@ for (const viewport of viewports) {
 test('skip link is the first keyboard target', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
-  const skipLink = page.locator('.skip-link');
+  const skipLink = page.locator('a[href="#main-content"]');
   await expect(skipLink).toBeFocused();
   await expect(skipLink).toBeVisible();
 });
