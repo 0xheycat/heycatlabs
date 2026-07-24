@@ -1,9 +1,5 @@
 @layer responsive {
 /* Browser-tested sizing guardrails. Keep after the main visual layers. */
-.stack-rail {
-  contain: inline-size paint;
-}
-
 .runtime-card,
 .code-window,
 .activity-feed,
@@ -113,10 +109,6 @@
 
   .wordmark > span:nth-child(2) {
     display: none;
-  }
-
-  .theme-switch {
-    flex-shrink: 0;
   }
 
   .runtime-profile img {

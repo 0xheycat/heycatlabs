@@ -2,6 +2,7 @@
 
 import { Laptop, Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import styles from './ThemeToggle.module.css';
 
 type Theme = 'system' | 'dark' | 'light';
 
@@ -42,10 +43,10 @@ export default function ThemeToggle() {
   }
 
   return (
-    <div className="theme-switch" role="group" aria-label="Theme selector">
+    <div className={styles.themeSwitch} role="group" aria-label="Theme selector">
       {themes.map(({ value, label, icon: Icon }) => (
         <button
-          className={theme === value ? 'active' : undefined}
+          className={theme === value ? styles.active : undefined}
           key={value}
           type="button"
           onClick={() => selectTheme(value)}

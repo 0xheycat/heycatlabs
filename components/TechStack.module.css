@@ -1,0 +1,38 @@
+@layer components {
+  .stackRail {
+    width: 100%;
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .stackTrack {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+
+  .stackTrack span {
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    padding: 18px 30px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .stackTrack i {
+    color: var(--accent);
+    font-style: normal;
+  }
+}
+
+@layer responsive {
+  .stackRail {
+    contain: inline-size paint;
+  }
+}
