@@ -1,4 +1,13 @@
 @layer components {
+  /* Keyframes must live in this module: CSS Modules rewrites
+     `animation: marquee` to a scoped name, so a global @keyframes
+     marquee in globals.css never matches. */
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   .stackRail {
     width: 100%;
     overflow: hidden;

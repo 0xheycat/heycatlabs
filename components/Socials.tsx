@@ -1,23 +1,7 @@
-import { ArrowUpRight } from 'lucide-react';
+import { brandIcons } from './BrandIcons';
 import { site } from '@/data/site';
 import SectionHeader from './SectionHeader';
 import styles from './Socials.module.css';
-
-function ProfileGrid({ group }: { group: 'primary' | 'secondary' }) {
-  const profiles = site.profiles.filter((profile) => profile.group === group);
-
-  return (
-    <div className={styles.connectGrid}>
-      {profiles.map(({ label, href, handle, detail, icon: Icon }) => (
-        <a key={label} href={href} target="_blank" rel="me noreferrer">
-          <span className={styles.connectIcon}><Icon size={19} aria-hidden="true" /></span>
-          <div><strong>{label}</strong><small>{handle}</small><p>{detail}</p></div>
-          <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
-      ))}
-    </div>
-  );
-}
 
 export default function Socials() {
   return (
@@ -26,25 +10,30 @@ export default function Socials() {
         index="04"
         eyebrow="Links"
         title="Profiles and community links."
-        description="The first group is where code and public updates live. The second group covers community, credentials, and onchain creative work."
+        description="Direct links to code, updates, credentials, chat, and onchain creative work."
       />
 
-      <div className={styles.connectGroups}>
-        <div className={styles.connectGroup}>
-          <div className={styles.connectGroupLabel}>
-            <span>Primary</span>
-            <p>Code and public updates</p>
-          </div>
-          <ProfileGrid group="primary" />
-        </div>
-        <div className={styles.connectGroup}>
-          <div className={styles.connectGroupLabel}>
-            <span>Community</span>
-            <p>Credentials, chat, and creative profiles</p>
-          </div>
-          <ProfileGrid group="secondary" />
-        </div>
-      </div>
+      <ul className={styles.connectIcons}>
+        {site.profiles.map(({ label, href, handle, icon }) => {
+          const Icon = brandIcons[icon];
+
+          return (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="me noreferrer"
+                className={styles.connectIconLink}
+                aria-label={`${label} (${handle})`}
+                title={`${label} · ${handle}`}
+              >
+                <Icon size={22} />
+                <span className={styles.connectIconLabel}>{label}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

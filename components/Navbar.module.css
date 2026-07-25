@@ -1,4 +1,11 @@
 @layer components {
+  /* Scoped keyframes — CSS Modules rewrites animation names. */
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
   .siteHeader {
     position: sticky;
     top: 14px;

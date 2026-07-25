@@ -1,4 +1,4 @@
-import { AtSign, Code2, Radio, Send } from 'lucide-react';
+import type { BrandIconId } from '@/components/BrandIcons';
 
 export const site = {
   name: '0xheycat',
@@ -17,7 +17,7 @@ export const site = {
       href: 'https://github.com/0xheycat',
       detail: 'Repositories and source code',
       group: 'primary' as const,
-      icon: Code2,
+      icon: 'github' as BrandIconId,
     },
     {
       label: 'X',
@@ -25,7 +25,7 @@ export const site = {
       href: 'https://x.com/0xheycat',
       detail: 'Short project updates',
       group: 'primary' as const,
-      icon: AtSign,
+      icon: 'x' as BrandIconId,
     },
     {
       label: 'Farcaster',
@@ -33,15 +33,15 @@ export const site = {
       href: 'https://farcaster.xyz/heycat',
       detail: 'Onchain posts and conversations',
       group: 'primary' as const,
-      icon: Radio,
+      icon: 'farcaster' as BrandIconId,
     },
     {
-      label: 'Talent Protocol',
+      label: 'Talent',
       handle: 'builder profile',
       href: 'https://talent.app/5877a3d8-8c10-43f3-aed5-a73e462b5bc6/',
       detail: 'Builder credentials and ecosystem activity',
       group: 'secondary' as const,
-      icon: Code2,
+      icon: 'talent' as BrandIconId,
     },
     {
       label: 'Telegram',
@@ -49,7 +49,7 @@ export const site = {
       href: 'https://t.me/HaycatFAM',
       detail: 'HeyCat community channel',
       group: 'secondary' as const,
-      icon: Send,
+      icon: 'telegram' as BrandIconId,
     },
     {
       label: 'Discord',
@@ -57,7 +57,7 @@ export const site = {
       href: 'https://discord.gg/kemKpYTNKp',
       detail: 'Builder community and project discussion',
       group: 'secondary' as const,
-      icon: Radio,
+      icon: 'discord' as BrandIconId,
     },
     {
       label: 'Zora',
@@ -65,7 +65,7 @@ export const site = {
       href: 'https://zora.co/@heycats',
       detail: 'Onchain creative profile',
       group: 'secondary' as const,
-      icon: Radio,
+      icon: 'zora' as BrandIconId,
     },
   ],
   systems: [

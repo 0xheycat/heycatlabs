@@ -1,176 +1,86 @@
 @layer components {
-  /* .connectSection padding-bottom is intentionally omitted here: in the
-     original stylesheet this rule was always overridden by the later
-     `.section { padding-block: 96px }` rule (equal specificity, later
-     source order wins), so it had no visual effect. Splitting it into
-     this file would otherwise make it win due to file load order. */
-
-  .connectGrid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--line-strong);
-    border-left: 1px solid var(--line-strong);
-  }
-
-  .connectGrid > a {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 15px;
-    align-items: start;
-    min-height: 200px;
-    padding: 24px;
-    border-right: 1px solid var(--line-strong);
-    border-bottom: 1px solid var(--line-strong);
-    background: var(--surface);
-    transition: background 180ms ease, transform 180ms ease;
-  }
-
-  .connectGrid > a:hover {
-    z-index: 1;
-    background: var(--surface-2);
-    transform: translateY(-4px);
-  }
-
-  .connectIcon {
-    display: grid;
-    width: 42px;
-    height: 42px;
-    place-items: center;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    color: var(--accent);
-  }
-
-  .connectGrid strong,
-  .connectGrid small,
-  .connectGrid p {
-    display: block;
+  .connectIcons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .connectGrid strong {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.45rem;
+  .connectIconLink {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    min-width: 88px;
+    padding: 16px 14px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-soft);
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
   }
 
-  .connectGrid small {
-    margin-top: 4px;
+  .connectIconLink:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
     color: var(--accent);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.68rem;
+    transform: translateY(-3px);
   }
 
-  .connectGrid p {
-    margin-top: 22px;
-    color: var(--muted);
-    font-size: 0.84rem;
-    line-height: 1.55;
+  .connectIconLink:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
-  .connectGrid > a > svg {
-    color: var(--muted);
-  }
-
-  .connectGroupLabel span {
+  .connectIconLabel {
+    color: inherit;
     font-family: var(--font-mono);
-    color: var(--accent);
     font-size: 0.68rem;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
-  .connectGroups {
-    display: grid;
-    gap: 38px;
-  }
-
-  .connectGroup {
-    display: grid;
-    gap: 14px;
-  }
-
-  .connectGroupLabel {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 18px;
-  }
-
-  .connectGroupLabel p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.8rem;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .connectGrid {
+    .connectIcons {
       animation: rise 620ms ease both;
     }
 
     @keyframes rise {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  }
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
 
-  @media (max-width: 820px) {
-    .connectGrid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .connectGrid > a {
-      min-height: 170px;
-      padding: 21px;
-    }
-
-    .connectGroupLabel {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 5px;
-    }
-  }
-
-  .connectGrid strong,
-  .connectGrid small {
-    font-family: var(--font-mono);
-  }
-
-  .connectGrid strong {
-    font-size: 1.08rem;
-    line-height: 1.25;
-  }
-}
-
-@layer responsive {
-  .connectGrid > a {
-    max-width: 100%;
-  }
-
-  @media (max-width: 1040px) {
-    .connectGrid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   }
 
   @media (max-width: 640px) {
-    .connectGrid {
-      grid-template-columns: 1fr;
+    .connectIcons {
+      gap: 10px;
     }
 
-    .connectGrid > a {
-      grid-template-columns: auto minmax(0, 1fr) auto;
+    .connectIconLink {
+      min-width: calc(33.333% - 7px);
+      flex: 1 1 calc(33.333% - 7px);
+      padding: 14px 10px 11px;
     }
   }
 
   @media (max-width: 380px) {
-    .connectGrid > a {
-      grid-template-columns: 1fr auto;
+    .connectIconLink {
+      min-width: calc(50% - 5px);
+      flex: 1 1 calc(50% - 5px);
     }
+  }
+}
 
-    .connectIcon {
-      grid-column: 1 / -1;
-    }
+@layer responsive {
+  .connectIconLink {
+    max-width: 100%;
   }
 }
