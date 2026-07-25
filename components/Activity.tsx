@@ -1,6 +1,7 @@
 import { ArrowUpRight, Clock3, FolderGit2, RefreshCw } from 'lucide-react';
 import type { GithubProfile, GithubRepository } from '@/lib/github';
 import SectionHeader from './SectionHeader';
+import styles from './Activity.module.css';
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat('en', {
@@ -30,8 +31,8 @@ export default function Activity({
         description="GitHub data is refreshed hourly. When the API is unavailable, the page keeps the curated project list and hides live metrics rather than showing misleading zeroes."
       />
 
-      <div className="activity-layout">
-        <div className="metric-stack">
+      <div className={styles.activityLayout}>
+        <div className={styles.metricStack}>
           <article>
             <FolderGit2 size={18} aria-hidden="true" />
             <strong>{githubAvailable ? profile.public_repos.toLocaleString() : '—'}</strong>
@@ -49,8 +50,8 @@ export default function Activity({
           </article>
         </div>
 
-        <div className="activity-feed">
-          <div className="feed-header"><span>repository</span><span>last public update</span></div>
+        <div className={styles.activityFeed}>
+          <div className={styles.feedHeader}><span>repository</span><span>last public update</span></div>
           {githubAvailable && repositories.length ? repositories.map((repository) => (
             <a key={repository.id} href={repository.html_url} target="_blank" rel="noreferrer">
               <div>
@@ -60,7 +61,7 @@ export default function Activity({
               <span>{formatDate(repository.updated_at)} <ArrowUpRight size={14} aria-hidden="true" /></span>
             </a>
           )) : (
-            <p className="feed-empty">
+            <p className={styles.feedEmpty}>
               GitHub activity is temporarily unavailable. Project links above remain available.
             </p>
           )}

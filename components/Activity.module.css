@@ -1,0 +1,172 @@
+@layer components {
+  .activityLayout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .metricStack {
+    display: grid;
+    gap: 12px;
+  }
+
+  .metricStack article {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 13px;
+    align-items: center;
+    padding: 22px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+
+  .metricStack svg {
+    grid-row: span 2;
+    color: var(--accent);
+  }
+
+  .metricStack strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .metricStack span {
+    color: var(--muted);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  .activityFeed {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+
+  .feedHeader,
+  .activityFeed > a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .feedHeader {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .activityFeed > a {
+    padding: 19px;
+    border-bottom: 1px solid var(--line);
+    transition: background 180ms ease, padding-left 180ms ease;
+  }
+
+  .activityFeed > a:last-child {
+    border-bottom: 0;
+  }
+
+  .activityFeed > a:hover {
+    padding-left: 25px;
+    background: var(--surface-2);
+  }
+
+  .activityFeed strong,
+  .activityFeed p {
+    margin: 0;
+  }
+
+  .activityFeed p {
+    max-width: 680px;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+
+  .activityFeed > a > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+
+  .feedEmpty {
+    margin: 0;
+    padding: 24px;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .metricStack,
+    .activityFeed {
+      animation: rise 620ms ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  @media (max-width: 1040px) {
+    .activityLayout {
+      grid-template-columns: 1fr;
+    }
+
+    .metricStack {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .metricStack {
+      grid-template-columns: 1fr;
+    }
+
+    .feedHeader {
+      display: none;
+    }
+
+    .activityFeed > a {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .activityFeed > a > span {
+      white-space: normal;
+    }
+  }
+
+  .feedHeader,
+  .metricStack strong,
+  .activityFeed > a > span {
+    font-family: var(--font-mono);
+  }
+
+  .metricStack strong {
+    font-size: 1.65rem;
+  }
+}
+
+@layer responsive {
+  .activityFeed,
+  .metricStack article {
+    max-width: 100%;
+  }
+
+  @media (max-width: 820px) {
+    .metricStack {
+      grid-template-columns: 1fr;
+    }
+  }
+}

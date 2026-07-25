@@ -1,0 +1,239 @@
+@layer components {
+  .systemsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong);
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .systemCard {
+    display: flex;
+    min-height: 420px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    background: color-mix(in srgb, var(--surface) 76%, transparent);
+    transition: background 220ms ease, transform 220ms ease;
+  }
+
+  .systemCard:hover {
+    z-index: 1;
+    background: var(--surface-2);
+    transform: translateY(-4px);
+  }
+
+  .systemTopline,
+  .systemFooter,
+  .systemFooter > div,
+  .systemFooter a {
+    display: flex;
+    align-items: center;
+  }
+
+  .systemTopline,
+  .systemFooter {
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  .systemIndex {
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+  }
+
+  .status {
+    padding: 5px 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .statusLive,
+  .statusActive {
+    border-color: color-mix(in srgb, var(--green) 52%, transparent);
+    color: var(--green);
+  }
+
+  .statusBuilding {
+    border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+    color: var(--accent);
+  }
+
+  .systemCopy {
+    margin: 44px 0 34px;
+  }
+
+  .systemCopy > p {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .systemCopy h3 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 3.5vw, 3.35rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .systemCopy > span {
+    display: block;
+    max-width: 570px;
+    margin-top: 18px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .systemCapabilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .systemCapabilities span {
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--text-soft);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.66rem;
+  }
+
+  .systemFooter {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.68rem;
+  }
+
+  .systemFooter > div {
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+
+  .systemFooter > div span,
+  .systemFooter a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .systemFooter a {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .dataNote {
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  .systemLinks {
+    justify-content: flex-end;
+    gap: 14px;
+  }
+
+  .systemLinks a {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .systemCard {
+      animation: rise 620ms ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  @media (max-width: 820px) {
+    .systemsGrid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .systemCard {
+      min-height: auto;
+      padding: 22px;
+    }
+
+    .systemCopy {
+      margin-top: 34px;
+    }
+
+    .systemFooter {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .systemLinks {
+      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+  }
+
+  .systemIndex,
+  .status,
+  .systemCopy > p,
+  .systemCapabilities span,
+  .systemFooter {
+    font-family: var(--font-mono);
+  }
+
+  .systemCard {
+    min-height: 380px;
+  }
+
+  .systemCopy h3 {
+    font-family: var(--font-mono);
+    font-size: clamp(1.55rem, 2.5vw, 2.45rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  .systemCopy > span {
+    font-size: 0.94rem;
+  }
+}
+
+@layer responsive {
+  .systemCard {
+    max-width: 100%;
+  }
+
+  .systemFooter,
+  .systemLinks,
+  .systemMeta {
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 820px) {
+    .systemFooter {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .systemLinks {
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
+}

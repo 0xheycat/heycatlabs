@@ -3,6 +3,13 @@ import { ArrowRight, ArrowUpRight, GitFork, Star } from 'lucide-react';
 import { site } from '@/data/site';
 import type { GithubRepository } from '@/lib/github';
 import SectionHeader from './SectionHeader';
+import styles from './Projects.module.css';
+
+const statusStyles: Record<string, string | undefined> = {
+  live: styles.statusLive,
+  active: styles.statusActive,
+  building: styles.statusBuilding,
+};
 
 function findRepository(repositories: GithubRepository[], names: readonly string[]) {
   return repositories.find((repository) =>
@@ -26,30 +33,30 @@ export default function Projects({
         description="A small set of repositories covering verification, GitHub operations, Discord tooling, and this public project index."
       />
 
-      <div className="systems-grid">
+      <div className={styles.systemsGrid}>
         {site.systems.map((system) => {
           const repository = findRepository(repositories, system.repoNames);
           const showRepositoryData = githubAvailable && repository;
 
           return (
-            <article className="system-card" key={system.name}>
-              <div className="system-topline">
-                <span className="system-index">{system.index}</span>
-                <span className={`status status-${system.status}`}>{system.status}</span>
+            <article className={styles.systemCard} key={system.name}>
+              <div className={styles.systemTopline}>
+                <span className={styles.systemIndex}>{system.index}</span>
+                <span className={`${styles.status} ${statusStyles[system.status] ?? ''}`}>{system.status}</span>
               </div>
 
-              <div className="system-copy">
+              <div className={styles.systemCopy}>
                 <p>{system.category}</p>
                 <h3>{system.name}</h3>
                 <span>{system.description}</span>
               </div>
 
-              <div className="system-capabilities">
+              <div className={styles.systemCapabilities}>
                 {system.capabilities.map((capability) => <span key={capability}>{capability}</span>)}
               </div>
 
-              <footer className="system-footer">
-                <div className="system-meta">
+              <footer className={styles.systemFooter}>
+                <div className={styles.systemMeta}>
                   {showRepositoryData ? (
                     <>
                       <span><Star size={13} aria-hidden="true" />{repository.stargazers_count}</span>
@@ -57,10 +64,10 @@ export default function Projects({
                       <span>{repository.language ?? 'Project'}</span>
                     </>
                   ) : (
-                    <span className="data-note">GitHub stats unavailable</span>
+                    <span className={styles.dataNote}>GitHub stats unavailable</span>
                   )}
                 </div>
-                <div className="system-links">
+                <div className={styles.systemLinks}>
                   {system.caseStudyHref ? (
                     <Link href={system.caseStudyHref}>
                       Details <ArrowRight size={14} aria-hidden="true" />

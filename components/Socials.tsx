@@ -1,15 +1,16 @@
 import { ArrowUpRight } from 'lucide-react';
 import { site } from '@/data/site';
 import SectionHeader from './SectionHeader';
+import styles from './Socials.module.css';
 
 function ProfileGrid({ group }: { group: 'primary' | 'secondary' }) {
   const profiles = site.profiles.filter((profile) => profile.group === group);
 
   return (
-    <div className="connect-grid">
+    <div className={styles.connectGrid}>
       {profiles.map(({ label, href, handle, detail, icon: Icon }) => (
         <a key={label} href={href} target="_blank" rel="me noreferrer">
-          <span className="connect-icon"><Icon size={19} aria-hidden="true" /></span>
+          <span className={styles.connectIcon}><Icon size={19} aria-hidden="true" /></span>
           <div><strong>{label}</strong><small>{handle}</small><p>{detail}</p></div>
           <ArrowUpRight size={17} aria-hidden="true" />
         </a>
@@ -20,7 +21,7 @@ function ProfileGrid({ group }: { group: 'primary' | 'secondary' }) {
 
 export default function Socials() {
   return (
-    <section className="section connect-section" id="connect">
+    <section className="section" id="connect">
       <SectionHeader
         index="04"
         eyebrow="Links"
@@ -28,16 +29,16 @@ export default function Socials() {
         description="The first group is where code and public updates live. The second group covers community, credentials, and onchain creative work."
       />
 
-      <div className="connect-groups">
-        <div className="connect-group">
-          <div className="connect-group-label">
+      <div className={styles.connectGroups}>
+        <div className={styles.connectGroup}>
+          <div className={styles.connectGroupLabel}>
             <span>Primary</span>
             <p>Code and public updates</p>
           </div>
           <ProfileGrid group="primary" />
         </div>
-        <div className="connect-group">
-          <div className="connect-group-label">
+        <div className={styles.connectGroup}>
+          <div className={styles.connectGroupLabel}>
             <span>Community</span>
             <p>Credentials, chat, and creative profiles</p>
           </div>
