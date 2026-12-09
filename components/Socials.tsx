@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock, FileText } from 'lucide-react';
+import { ArrowUpRight, Clock, FileText, Heart, Mail } from 'lucide-react';
 import { site } from '@/data/site';
 import { brandIcons } from './BrandIcons';
 import CopyCommandButton from './CopyCommandButton';
@@ -10,19 +10,39 @@ export default function Socials() {
     <section className="section" id="connect">
       <SectionHeader
         index="04"
-        eyebrow="Collaborate & Links"
-        title="Profiles, community, and direct contact."
-        description="Open to MCP tooling, AI agent engineering, visual QA infrastructure, and open-source collaboration."
+        eyebrow="Collaborate & Support"
+        title="Work together or sponsor open-source tools."
+        description="Available for select engineering engagements in MCP servers, AI agent QA, and web3 tooling—or support ongoing open-source work directly on GitHub."
       />
+
+      <div className={styles.servicesGrid} aria-label="Consulting and engineering services">
+        {site.services.map((service) => (
+          <article key={service.title} className={styles.serviceCard}>
+            <span>{service.index}</span>
+            <h3>{service.title}</h3>
+            <p>{service.detail}</p>
+          </article>
+        ))}
+      </div>
 
       <div className={styles.collabStrip}>
         <div className={styles.collabInfo}>
-          <span className={styles.collabBadge}>
-            <Clock size={13} aria-hidden="true" />
-            WIB · UTC+7 (Indonesia)
-          </span>
+          <div className={styles.collabBadges}>
+            <span className={styles.availBadge}>
+              <i aria-hidden="true" />
+              {site.contact.availability}
+            </span>
+            <span className={styles.collabBadge}>
+              <Clock size={13} aria-hidden="true" />
+              {site.contact.timezone}
+            </span>
+          </div>
           <p>
-            Fastest reach via GitHub issues, Discord (HeyCatLabs), or X DM. Machine-readable profile available at{' '}
+            Project inquiries go directly to{' '}
+            <a href={`mailto:${site.contact.email}`} className={styles.inlineLink}>
+              {site.contact.email}
+            </a>
+            . Machine-readable profile available at{' '}
             <a href="/llms.txt" className={styles.inlineLink}>
               /llms.txt
             </a>
@@ -30,24 +50,30 @@ export default function Socials() {
           </p>
         </div>
         <div className={styles.collabActions}>
+          <a href={`mailto:${site.contact.email}`} className={`${styles.collabBtn} ${styles.collabPrimary}`}>
+            <Mail size={13} aria-hidden="true" />
+            <span>Email {site.contact.email}</span>
+          </a>
           <CopyCommandButton
-            value="@0xheycat"
-            label="Copy @0xheycat"
+            value={site.contact.email}
+            label="Copy email"
             copiedLabel="Copied"
             className={styles.collabBtn}
-            ariaLabel="Copy handle @0xheycat"
+            ariaLabel={`Copy email ${site.contact.email}`}
           />
-          <CopyCommandButton
-            value="https://www.0xheycat.web.id"
-            label="Copy URL"
-            copiedLabel="Copied"
-            className={styles.collabBtn}
-            ariaLabel="Copy website URL"
-          />
+          <a
+            href={site.contact.sponsorUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={`${styles.collabBtn} ${styles.sponsorBtn}`}
+          >
+            <Heart size={13} aria-hidden="true" />
+            <span>Sponsor</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
           <a href="/llms.txt" className={styles.collabBtn}>
             <FileText size={13} aria-hidden="true" />
             <span>/llms.txt</span>
-            <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
       </div>

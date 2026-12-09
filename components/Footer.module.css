@@ -14,6 +14,22 @@
     font-size: 0.7rem;
   }
 
+  .footerLinks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .footerLinks a {
+    color: var(--text-soft);
+    transition: color 180ms ease;
+  }
+
+  .footerLinks a:hover {
+    color: var(--accent);
+  }
+
   @media (max-width: 640px) {
     .footer {
       width: calc(100% - 24px);
