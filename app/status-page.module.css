@@ -1,0 +1,42 @@
+@layer components {
+  .statusShell {
+    display: grid;
+    gap: 18px;
+    width: min(var(--max), calc(100% - 40px));
+    max-width: 680px;
+    margin-inline: auto;
+    padding-block: clamp(72px, 14vh, 140px);
+  }
+
+  .statusCode {
+    margin: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .statusShell h1 {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .statusShell p {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .statusActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+}

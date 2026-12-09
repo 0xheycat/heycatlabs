@@ -76,7 +76,7 @@ export default function Hero({ profile, repositories, githubAvailable }: HeroPro
         </div>
 
         <div className={styles.runtimeProfile}>
-          <img src={profile.avatar_url} alt="0xheycat GitHub avatar" width="64" height="64" />
+          <img src={profile.avatar_url} alt="0xheycat GitHub avatar" width={64} height={64} fetchPriority="high" decoding="async" />
           <div>
             <span className={styles.runtimeLabel}>profile</span>
             <strong>@{profile.login}</strong>
