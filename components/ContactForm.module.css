@@ -1,0 +1,130 @@
+@layer components {
+  .form {
+    display: grid;
+    gap: 16px;
+  }
+
+  .honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .field label {
+    color: var(--text-soft);
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 150ms var(--ease-out), background 150ms var(--ease-out);
+  }
+
+  .field select option {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .field textarea {
+    min-height: 112px;
+    resize: vertical;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--muted);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+  }
+
+  .field [aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+
+  .errorText {
+    color: var(--danger);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .successText {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--green);
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  .submitBtn {
+    min-width: 196px;
+  }
+
+  .submitBtn:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+  }
+
+  .feedback {
+    min-height: 22px;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .spinner {
+    animation: spin 0.9s linear infinite;
+  }
+
+  @media (max-width: 640px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .submitBtn {
+      width: 100%;
+    }
+  }
+}

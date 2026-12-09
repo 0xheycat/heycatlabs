@@ -1,7 +1,7 @@
-import { ArrowUpRight, Clock, FileText, Heart, Mail } from 'lucide-react';
+import { ArrowUpRight, Clock, FileText, Heart } from 'lucide-react';
 import { site } from '@/data/site';
 import { brandIcons } from './BrandIcons';
-import CopyCommandButton from './CopyCommandButton';
+import ContactForm from './ContactForm';
 import SectionHeader from './SectionHeader';
 import styles from './Socials.module.css';
 
@@ -10,9 +10,9 @@ export default function Socials() {
     <section className="section" id="connect">
       <SectionHeader
         index="04"
-        eyebrow="Collaborate & Support"
-        title="Work together or sponsor open-source tools."
-        description="Available for select engineering engagements in MCP servers, AI agent QA, and web3 tooling—or support ongoing open-source work directly on GitHub."
+        eyebrow="Work Together"
+        title="Start a project or support open-source work."
+        description="Available for select engineering engagements in MCP servers, AI agent QA, and web3 tooling—or support ongoing open-source work on GitHub."
       />
 
       <div className={styles.servicesGrid} aria-label="Consulting and engineering services">
@@ -25,56 +25,39 @@ export default function Socials() {
         ))}
       </div>
 
-      <div className={styles.collabStrip}>
-        <div className={styles.collabInfo}>
+      <div className={styles.inquiryGrid}>
+        <div className={styles.inquirySidebar}>
           <div className={styles.collabBadges}>
-            <span className={styles.availBadge}>
-              <i aria-hidden="true" />
-              {site.contact.availability}
-            </span>
+            <span className={styles.availBadge}>{site.contact.availability}</span>
             <span className={styles.collabBadge}>
               <Clock size={13} aria-hidden="true" />
               {site.contact.timezone}
             </span>
           </div>
+          <h3>Contact for work</h3>
           <p>
-            Project inquiries go directly to{' '}
-            <a href={`mailto:${site.contact.email}`} className={styles.inlineLink}>
-              {site.contact.email}
-            </a>
-            . Machine-readable profile available at{' '}
-            <a href="/llms.txt" className={styles.inlineLink}>
-              /llms.txt
-            </a>
-            .
+            Share your repo, architecture constraints, or audit goals. {site.contact.responseWindow}.
           </p>
+          <div className={styles.sidebarActions}>
+            <a
+              href={site.contact.sponsorUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={`${styles.collabBtn} ${styles.sponsorBtn}`}
+            >
+              <Heart size={14} aria-hidden="true" />
+              <span>Sponsor on GitHub</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+            <a href="/llms.txt" className={styles.collabBtn}>
+              <FileText size={14} aria-hidden="true" />
+              <span>AI Directory (/llms.txt)</span>
+            </a>
+          </div>
         </div>
-        <div className={styles.collabActions}>
-          <a href={`mailto:${site.contact.email}`} className={`${styles.collabBtn} ${styles.collabPrimary}`}>
-            <Mail size={13} aria-hidden="true" />
-            <span>Email {site.contact.email}</span>
-          </a>
-          <CopyCommandButton
-            value={site.contact.email}
-            label="Copy email"
-            copiedLabel="Copied"
-            className={styles.collabBtn}
-            ariaLabel={`Copy email ${site.contact.email}`}
-          />
-          <a
-            href={site.contact.sponsorUrl}
-            target="_blank"
-            rel="noreferrer"
-            className={`${styles.collabBtn} ${styles.sponsorBtn}`}
-          >
-            <Heart size={13} aria-hidden="true" />
-            <span>Sponsor</span>
-            <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-          <a href="/llms.txt" className={styles.collabBtn}>
-            <FileText size={13} aria-hidden="true" />
-            <span>/llms.txt</span>
-          </a>
+
+        <div className={styles.inquiryPanel}>
+          <ContactForm />
         </div>
       </div>
 
@@ -92,7 +75,7 @@ export default function Socials() {
                 aria-label={`${label} (${handle})`}
                 title={`${label} · ${handle}`}
               >
-                <Icon size={22} />
+                <Icon size={20} />
                 <span className={styles.connectIconLabel}>{label}</span>
               </a>
             </li>

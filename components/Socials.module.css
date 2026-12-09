@@ -2,7 +2,7 @@
   .servicesGrid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-bottom: 20px;
+    margin-bottom: 24px;
     border-top: 1px solid var(--line-strong);
     border-left: 1px solid var(--line-strong);
   }
@@ -11,46 +11,61 @@
     padding: 22px;
     border-right: 1px solid var(--line-strong);
     border-bottom: 1px solid var(--line-strong);
-    background: color-mix(in srgb, var(--surface) 76%, transparent);
+    background: var(--surface);
   }
 
   .serviceCard > span {
     color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.7rem;
   }
 
   .serviceCard h3 {
     margin: 12px 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.96rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--text);
   }
 
   .serviceCard p {
     margin: 8px 0 0;
     color: var(--text-soft);
-    font-size: 0.84rem;
-    line-height: 1.58;
+    font-size: 0.86rem;
+    line-height: 1.6;
   }
 
-  .collabStrip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
+  .inquiryGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 24px;
     margin-bottom: 24px;
-    padding: 20px 22px;
+    padding: 26px;
     border: 1px solid var(--line-strong);
-    border-radius: 6px;
+    border-radius: 8px;
     background: var(--surface);
   }
 
-  .collabInfo {
-    display: grid;
-    gap: 10px;
-    max-width: 620px;
+  .inquirySidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .inquirySidebar h3 {
+    margin: 2px 0 0;
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .inquirySidebar p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.6;
   }
 
   .collabBadges {
@@ -63,108 +78,68 @@
     display: inline-flex;
     width: fit-content;
     align-items: center;
-    gap: 7px;
     padding: 4px 10px;
-    border: 1px solid color-mix(in srgb, var(--green) 52%, transparent);
-    border-radius: 3px;
+    border: 1px solid color-mix(in srgb, var(--green) 48%, transparent);
+    border-radius: 4px;
     color: var(--green);
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-  }
-
-  .availBadge i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green);
   }
 
   .collabBadge {
     display: inline-flex;
     width: fit-content;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     padding: 4px 9px;
-    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-    border-radius: 3px;
-    color: var(--accent);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    color: var(--muted);
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
-  .collabInfo p {
-    margin: 0;
-    color: var(--text-soft);
-    font-size: 0.88rem;
-    line-height: 1.55;
-  }
-
-  .inlineLink {
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .collabActions {
+  .sidebarActions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    margin-top: auto;
+    padding-top: 8px;
   }
 
   .collabBtn {
     display: inline-flex;
-    min-height: 40px;
+    min-height: 44px;
     align-items: center;
     gap: 7px;
-    padding: 0 13px;
+    padding: 0 14px;
     border: 1px solid var(--line-strong);
-    border-radius: 4px;
+    border-radius: 6px;
     background: var(--surface-2);
     color: var(--text-soft);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
     cursor: pointer;
-    transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
-  }
-
-  .collabBtn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .collabPrimary {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--bg);
-    font-weight: 700;
-  }
-
-  .collabPrimary:hover {
-    color: var(--bg);
-    background: color-mix(in srgb, var(--accent) 88%, var(--text));
+    transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out), background 150ms var(--ease-out);
   }
 
   .sponsorBtn {
-    border-color: color-mix(in srgb, var(--green) 52%, transparent);
+    border-color: color-mix(in srgb, var(--green) 48%, transparent);
     color: var(--green);
   }
 
-  .sponsorBtn:hover {
-    border-color: var(--green);
-    color: var(--green);
-    background: color-mix(in srgb, var(--green) 10%, var(--surface-2));
+  .inquiryPanel {
+    min-width: 0;
   }
 
   .connectIcons {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -173,73 +148,60 @@
   .connectIconLink {
     display: grid;
     justify-items: center;
-    gap: 8px;
+    gap: 7px;
     min-width: 88px;
-    padding: 16px 14px 12px;
+    min-height: 44px;
+    padding: 14px 12px 11px;
     border: 1px solid var(--line-strong);
     border-radius: 6px;
     background: var(--surface);
     color: var(--text-soft);
-    transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+    transition: background 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out);
   }
 
-  .connectIconLink:hover {
-    border-color: var(--accent);
-    background: var(--surface-2);
-    color: var(--accent);
-    transform: translateY(-3px);
-  }
+  @media (hover: hover) and (pointer: fine) {
+    .collabBtn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
-  .connectIconLink:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    .sponsorBtn:hover {
+      border-color: var(--green);
+      color: var(--green);
+      background: color-mix(in srgb, var(--green) 10%, var(--surface-2));
+    }
+
+    .connectIconLink:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+      color: var(--accent);
+    }
   }
 
   .connectIconLabel {
     color: inherit;
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .connectIcons {
-      animation: rise 620ms ease both;
-    }
-
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-  }
-
   @media (max-width: 900px) {
-    .servicesGrid {
+    .servicesGrid,
+    .inquiryGrid {
       grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 640px) {
-    .collabStrip {
-      padding: 16px;
-    }
-
-    .connectIcons {
-      gap: 10px;
+    .inquiryGrid {
+      padding: 18px;
     }
 
     .connectIconLink {
       min-width: calc(33.333% - 7px);
       flex: 1 1 calc(33.333% - 7px);
-      padding: 14px 10px 11px;
+      padding: 12px 10px 10px;
     }
   }
 
@@ -248,11 +210,5 @@
       min-width: calc(50% - 5px);
       flex: 1 1 calc(50% - 5px);
     }
-  }
-}
-
-@layer responsive {
-  .connectIconLink {
-    max-width: 100%;
   }
 }

@@ -22,14 +22,15 @@ export type ProjectItem = {
 
 export const site = {
   name: '0xheycat',
-  title: 'Tools, workflows, and experiments by 0xheycat.',
+  title: 'MCP servers, agent QA, and open-source tools.',
   description:
-    'A public index of MCP servers, AI agent hardening tools, visual QA, isometric game skills, and web3 experiments. Updated as the work ships.',
+    'Building reliable verification runtimes, production-readiness scanners, reusable agent skills, and focused web3 utilities.',
   contact: {
     availability: 'Available for select projects',
-    email: 'dev@0xheycat.web.id',
+    contactHref: '/#connect',
     sponsorUrl: 'https://github.com/sponsors/0xheycat',
     timezone: 'WIB · UTC+7 (Indonesia)',
+    responseWindow: 'Replies within 24–48 hours',
   },
   services: [
     {
