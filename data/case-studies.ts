@@ -43,7 +43,7 @@ export const caseStudies = {
       {
         title: 'How it is used',
         paragraphs: [
-          'Run `npx prodseal scan .` locally or in GitHub Actions to generate a preflight receipt, review findings by P0–P3 wave, and re-run until every active gate passes.',
+          'Run `npx prodseal scan .` locally or in CI pipelines to generate a preflight receipt, review findings by P0–P3 wave, and re-run until every active gate passes.',
         ],
       },
       {
@@ -57,41 +57,41 @@ export const caseStudies = {
   veriflowMcp: {
     title: 'Veriflow MCP',
     category: 'Verification runtime',
-    status: 'Active',
+    status: 'Live · v2.0.0',
     summary:
-      'A separate runtime for installing dependencies and running repository checks without mixing verification with repository mutation.',
+      'An isolated verification runtime exposing 47 MCP tools, OAuth 2.1 support, and single-env setup for running repository checks without mixing verification with mutation.',
     repository: 'https://github.com/0xheycat/Veriflow-MCP',
     sections: [
       {
         title: 'Why it exists',
         paragraphs: [
           'Agent-driven repository work still needs the same evidence as human development: a clean install, type checking, tests, lint, and a production build.',
-          'The verification service keeps that runtime work separate from the tools that edit GitHub repositories.',
+          'Veriflow MCP keeps that runtime work completely isolated from the tools that edit GitHub repositories.',
         ],
       },
       {
         title: 'Current scope',
         paragraphs: [
-          'The server clones a requested repository reference into an isolated workspace, runs allowlisted commands, and returns structured job results.',
+          'Version 2.0.0 clones a requested repository reference into an isolated workspace, runs allowlisted commands, and returns structured job receipts with OAuth 2.1 and a single `VERIFY_TOKEN` environment variable.',
         ],
         items: [
-          'Asynchronous verification jobs',
-          'Explicit command and job timeout policies',
-          'Allowlisted install, test, typecheck, lint, and build commands',
-          'Structured command output and terminal job status',
-          'Separate read-only verification role',
+          '47 MCP tools covering async verification jobs, logs, and diagnostics',
+          'OAuth 2.1 authentication and 1-env VERIFY_TOKEN configuration',
+          'Explicit command allowlists and job timeout policies',
+          'Structured install, typecheck, test, lint, and build outputs',
+          'Strict read-only separation from repository mutation tools',
         ],
       },
       {
         title: 'How it is used',
         paragraphs: [
-          'A repository change is committed first. The verification job then checks that exact branch or commit. The result can be attached to a pull request before merge and repeated on the default branch afterward.',
+          'A repository change is committed first. Veriflow MCP then checks that exact branch or commit, attaches structured proof to the pull request before merge, and can re-verify the default branch afterward.',
         ],
       },
       {
         title: 'Status',
         paragraphs: [
-          'The project is active and used for verification across the current HeyCatLabs repository workflows. Work continues around reproducibility, job retention, and clearer failure evidence.',
+          'Veriflow MCP v2.0.0 is live and used for verification across HeyCatLabs repository workflows. Ongoing work focuses on job retention, sandbox speed, and clearer failure receipts.',
         ],
       },
     ],
@@ -99,9 +99,9 @@ export const caseStudies = {
   purrGithub: {
     title: 'Purr GitHub MCP',
     category: 'Repository operations',
-    status: 'Active',
+    status: 'Live',
     summary:
-      'A GitHub operations layer for repository inspection, deliberate file changes, commits, branches, and pull request workflows.',
+      'A GitHub operations layer for repository inspection, atomic batched file changes, commits, branches, and pull request workflows.',
     repository: 'https://github.com/0xheycat/Purr-github-MCP',
     sections: [
       {
@@ -114,11 +114,11 @@ export const caseStudies = {
       {
         title: 'Current scope',
         paragraphs: [
-          'The server supports repository metadata and file reads, batched text changes, branch workflows, pull requests, comments, and merge operations.',
+          'The server supports repository metadata and file reads, atomic batched text changes, branch workflows, pull requests, comments, and merge operations.',
         ],
         items: [
           'Repository and file inspection',
-          'Batch text commits and unified diff application',
+          'Atomic batch text commits and unified diff application',
           'Feature branch and pull request workflows',
           'Verification result comments',
           'Secret scanning before supported mutations',
@@ -133,7 +133,7 @@ export const caseStudies = {
       {
         title: 'Status',
         paragraphs: [
-          'The project is active. Current improvements focus on larger safe batches, clearer evidence around mutations, and dependable pull request workflows.',
+          'Purr GitHub MCP is live and actively maintained. Current improvements focus on larger safe batches, clearer mutation receipts, and dependable pull request workflows.',
         ],
       },
     ],
@@ -175,7 +175,7 @@ export const caseStudies = {
       {
         title: 'Status',
         paragraphs: [
-          'Pursr is published as a public Node.js package and remains under active development around visual operator workflows, browser diagnostics, and reusable QA evidence.',
+          'Pursr is live at pursr.xyz and published as a public Node.js package under active development around visual operator workflows, browser diagnostics, and reusable QA evidence.',
         ],
       },
     ],
@@ -183,9 +183,9 @@ export const caseStudies = {
   isometricGameSkills: {
     title: 'Isometric Game Agent Skills',
     category: 'Agent skills and game development',
-    status: 'Active',
+    status: 'v1 Live · Roadmap Open',
     summary:
-      'An open toolkit of agent-ready skills covering isometric art pipelines, grid math, rendering, pathfinding, sprites, terrain, and asset automation.',
+      'An open toolkit of agent-ready skills covering isometric art pipelines, grid math, rendering, pathfinding, sprites, terrain, and asset automation—complete with a live interactive browser demo.',
     repository: 'https://github.com/0xheycat/isometric-game-skills',
     sections: [
       {
@@ -198,14 +198,14 @@ export const caseStudies = {
       {
         title: 'Current scope',
         paragraphs: [
-          'The collection connects asset generation, asset processing, rendering, gameplay systems, and shipping checks into one documented pipeline.',
+          'The v1 collection connects asset generation, asset processing, rendering, gameplay systems, and shipping checks into one documented pipeline.',
         ],
         items: [
           'ComfyUI art direction and asset generation workflows',
           'Seamless terrain, sprite, atlas, and autotiling guidance',
           'Tested isometric grid math and Canvas2D rendering references',
           'Pathfinding, picking, camera, and depth-sorting skills',
-          'A dependency-free interactive browser demo',
+          'A dependency-free interactive browser demo live on GitHub Pages',
         ],
       },
       {
@@ -217,7 +217,7 @@ export const caseStudies = {
       {
         title: 'Status',
         paragraphs: [
-          'The public repository includes validated skills, examples, tests, a live GitHub Pages demo, and an MIT license.',
+          'v1 is live and usable today with validated skills, examples, tests, a live interactive demo, and an MIT license. Additional roadmap modules are intentionally staged and open for future iterations.',
         ],
       },
     ],
