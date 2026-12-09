@@ -112,6 +112,7 @@
 
   .systemFooter {
     margin-top: 28px;
+    font-variant-numeric: tabular-nums;
     padding-top: 18px;
     border-top: 1px solid var(--line);
     color: var(--muted);

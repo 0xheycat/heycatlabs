@@ -52,6 +52,12 @@
     animation: blink 1.15s steps(2, start) infinite;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .wordmark i {
+      animation: none;
+    }
+  }
+
   .siteNav {
     display: flex;
     justify-content: center;

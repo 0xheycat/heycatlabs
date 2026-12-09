@@ -54,6 +54,7 @@ html {
   max-width: 100%;
   overflow-x: clip;
   scroll-behavior: smooth;
+  scroll-padding-top: 92px;
   background: var(--bg);
 }
 
@@ -234,10 +235,7 @@ a {
   }
 }
 
-/* Typography & sizing overrides.
-   Placed at the end of the `components` layer so they win by layer and
-   source order. `.hero-metrics strong` font-size is intentionally left in
-   refinements.css so it retains cascade ownership. */
+/* Typography & sizing overrides placed at the end of the `components` layer. */
 body {
   font-family: var(--font-sans);
   font-size: 16px;
@@ -252,5 +250,14 @@ body {
 
 .section {
   padding-block: 96px;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+#main-content:focus {
+  outline: none;
 }
 }

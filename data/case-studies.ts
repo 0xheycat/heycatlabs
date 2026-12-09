@@ -12,6 +12,48 @@ export type CaseStudy = {
 };
 
 export const caseStudies = {
+  prodseal: {
+    title: 'ProdSeal',
+    category: 'Production readiness and security',
+    status: 'Live',
+    summary:
+      'A zero-dependency codebase preflight scanner, deterministic 5-pillar scorer, headless DOM probe, and universal hardening skill for AI coding agents.',
+    repository: 'https://github.com/0xheycat/prodseal',
+    sections: [
+      {
+        title: 'Why it exists',
+        paragraphs: [
+          'Shipping AI-assisted codebases safely requires deterministic evidence instead of subjective checklists. ProdSeal pairs static preflight scanning with domain playbooks mapped to OWASP Top 10, WCAG 2.2 AA, and Core Web Vitals.',
+          'Every run produces reproducible severity receipts and a 0–100 score that blocks releases when critical security, build, or layout defects remain.',
+        ],
+      },
+      {
+        title: 'Current scope',
+        paragraphs: [
+          'Published as a zero-dependency npm CLI (`npx prodseal scan .`) alongside native adapters for 12+ AI coding agents.',
+        ],
+        items: [
+          'Deterministic preflight scanner with SARIF, JSON, and Markdown outputs',
+          '5-pillar 0–100 production-readiness scoring calculator',
+          'Headless DOM metrology probe for overflow, contrast, and touch targets',
+          'Redacted secret detection, gate-bypass checks, and CSS trap rules',
+          'Universal agent skill adapters for Claude Code, Cursor, Codex, and Gemini CLI',
+        ],
+      },
+      {
+        title: 'How it is used',
+        paragraphs: [
+          'Run `npx prodseal scan .` locally or in GitHub Actions to generate a preflight receipt, review findings by P0–P3 wave, and re-run until every active gate passes.',
+        ],
+      },
+      {
+        title: 'Status',
+        paragraphs: [
+          'ProdSeal is live on npm (`prodseal`) and GitHub under an MIT license, actively used across HeyCatLabs web, MCP, and infrastructure repositories.',
+        ],
+      },
+    ],
+  },
   veriflowMcp: {
     title: 'Veriflow MCP',
     category: 'Verification runtime',

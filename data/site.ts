@@ -71,6 +71,18 @@ export const site = {
   systems: [
     {
       index: '01',
+      name: 'ProdSeal',
+      repoNames: ['prodseal'],
+      href: 'https://github.com/0xheycat/prodseal',
+      caseStudyHref: '/work/prodseal',
+      status: 'live',
+      category: 'production readiness',
+      description:
+        'Zero-dependency codebase preflight scanner, deterministic 0–100 scorer, headless DOM probe, and universal AI agent hardening skill.',
+      capabilities: ['SARIF scanner', 'WCAG & CWV', 'agent skill'],
+    },
+    {
+      index: '02',
       name: 'Veriflow MCP',
       repoNames: ['Veriflow-MCP', 'Purr-Verify-MCP'],
       href: 'https://github.com/0xheycat/Veriflow-MCP',
@@ -82,7 +94,7 @@ export const site = {
       capabilities: ['async jobs', 'isolated runtime', 'build results'],
     },
     {
-      index: '02',
+      index: '03',
       name: 'Purr GitHub MCP',
       repoNames: ['Purr-github-MCP', 'Purr-GitHub-MCP'],
       href: 'https://github.com/0xheycat/Purr-github-MCP',
@@ -94,7 +106,7 @@ export const site = {
       capabilities: ['repository reads', 'file changes', 'PR workflow'],
     },
     {
-      index: '03',
+      index: '04',
       name: 'X-Discord-Builder',
       repoNames: ['X-Discord-Builder'],
       href: 'https://github.com/0xheycat/X-Discord-Builder',
@@ -106,7 +118,7 @@ export const site = {
       capabilities: ['blueprints', 'server changes', 'Discord setup'],
     },
     {
-      index: '04',
+      index: '05',
       name: 'HeyCatLabs',
       repoNames: ['heycatlabs'],
       href: 'https://github.com/0xheycat/heycatlabs',
@@ -118,7 +130,7 @@ export const site = {
       capabilities: ['project index', 'public profiles', 'experiments'],
     },
     {
-      index: '05',
+      index: '06',
       name: 'Pursr',
       repoNames: ['pursr'],
       href: 'https://github.com/0xheycat/pursr',
@@ -130,7 +142,7 @@ export const site = {
       capabilities: ['visual diff', 'browser MCP', 'accessibility'],
     },
     {
-      index: '06',
+      index: '07',
       name: 'Isometric Game Skills',
       repoNames: ['isometric-game-skills'],
       href: 'https://github.com/0xheycat/isometric-game-skills',
@@ -142,7 +154,7 @@ export const site = {
       capabilities: ['agent skills', 'game tooling', 'live demo'],
     },
     {
-      index: '07',
+      index: '08',
       name: 'Base Checker',
       repoNames: ['baseairdrop'],
       href: 'https://github.com/0xheycat/baseairdrop',

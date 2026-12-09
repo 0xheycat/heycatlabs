@@ -119,6 +119,7 @@
 
   .heroMetrics strong {
     color: var(--accent);
+    font-variant-numeric: tabular-nums;
     font-family: var(--font-mono);
     font-size: clamp(1rem, 1.7vw, 1.45rem);
     line-height: 1.25;

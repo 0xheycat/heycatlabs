@@ -92,6 +92,7 @@
 
   .activityFeed > a > span {
     display: inline-flex;
+    font-variant-numeric: tabular-nums;
     align-items: center;
     gap: 7px;
     color: var(--muted);

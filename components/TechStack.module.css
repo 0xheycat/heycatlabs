@@ -38,6 +38,12 @@
     color: var(--accent);
     font-style: normal;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stackTrack {
+      animation: none;
+    }
+  }
 }
 
 @layer responsive {

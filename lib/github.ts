@@ -37,6 +37,19 @@ const fallbackProfile: GithubProfile = {
 
 const fallbackRepositories: GithubRepository[] = [
   {
+    id: 0,
+    name: 'prodseal',
+    description: 'Zero-dependency codebase preflight scanner, DOM probe, and universal AI agent hardening skill.',
+    html_url: 'https://github.com/0xheycat/prodseal',
+    homepage: 'https://www.npmjs.com/package/prodseal',
+    language: 'JavaScript',
+    stargazers_count: 0,
+    forks_count: 0,
+    fork: false,
+    archived: false,
+    updated_at: '1970-01-01T00:00:00.000Z',
+  },
+  {
     id: 1,
     name: 'heycatlabs',
     description: 'Public index for projects, experiments, and profiles.',
@@ -94,6 +107,7 @@ async function githubFetch<T>(path: string, fallback: T): Promise<GithubResult<T
   try {
     const response = await fetch(`https://api.github.com${path}`, {
       headers: githubHeaders(),
+      signal: AbortSignal.timeout(8000),
       next: { revalidate: 3600 },
     });
 
