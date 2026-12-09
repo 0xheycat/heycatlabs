@@ -1,6 +1,7 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Heart, Mail } from 'lucide-react';
 import type { CaseStudy } from '@/data/case-studies';
+import { site } from '@/data/site';
 import PageShell from './PageShell';
 import styles from './CaseStudyPage.module.css';
 
@@ -15,14 +16,24 @@ export default function CaseStudyPage({ project }: { project: CaseStudy }) {
           <p className={styles.caseStudyLabel}>{project.status} · {project.category}</p>
           <h1>{project.title}</h1>
           <p className={styles.caseStudySummary}>{project.summary}</p>
-          <a
-            className="button button-secondary"
-            href={project.repository}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Repository <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          <div className={styles.heroButtons}>
+            <a
+              className="button button-primary"
+              href={project.repository}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Repository <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <a
+              className="button button-secondary"
+              href={site.contact.sponsorUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Heart size={14} aria-hidden="true" /> Sponsor on GitHub
+            </a>
+          </div>
         </header>
 
         <div className={styles.caseStudySections}>
@@ -41,6 +52,26 @@ export default function CaseStudyPage({ project }: { project: CaseStudy }) {
             </section>
           ))}
         </div>
+
+        <aside className={styles.caseStudyCta} aria-label="Collaborate or sponsor">
+          <div>
+            <span>{site.contact.availability}</span>
+            <p>Need similar MCP tooling, hardening audits, or custom agent workflows?</p>
+          </div>
+          <div className={styles.ctaLinks}>
+            <a className="button button-primary" href={`mailto:${site.contact.email}`}>
+              <Mail size={14} aria-hidden="true" /> {site.contact.email}
+            </a>
+            <a
+              className="button button-secondary"
+              href={site.contact.sponsorUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Heart size={14} aria-hidden="true" /> Sponsor
+            </a>
+          </div>
+        </aside>
       </article>
     </PageShell>
   );

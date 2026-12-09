@@ -17,6 +17,10 @@ export function GET() {
     })
     .join('\n');
 
+  const serviceLines = site.services
+    .map((service) => `- **${service.title}**: ${service.detail}`)
+    .join('\n');
+
   const profileLines = site.profiles
     .map((profile) => `- ${profile.label} (${profile.handle}): ${profile.href}`)
     .join('\n');
@@ -27,7 +31,13 @@ export function GET() {
 
 - Website: ${SITE_URL}
 - GitHub: https://github.com/0xheycat
-- Timezone: WIB (UTC+7)
+- Availability: ${site.contact.availability}
+- Contact: ${site.contact.email}
+- Sponsor: ${site.contact.sponsorUrl}
+- Timezone: ${site.contact.timezone}
+
+## Services & Consulting
+${serviceLines}
 
 ## Core AI Agent Engineering Stack
 1. **ProdSeal** (Audit): Zero-dependency codebase preflight scanner, deterministic 0-100 scorer, and universal AI agent skill (\`npx prodseal scan .\`).

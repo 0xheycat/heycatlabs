@@ -25,6 +25,32 @@ export const site = {
   title: 'Tools, workflows, and experiments by 0xheycat.',
   description:
     'A public index of MCP servers, AI agent hardening tools, visual QA, isometric game skills, and web3 experiments. Updated as the work ships.',
+  contact: {
+    availability: 'Available for select projects',
+    email: 'dev@0xheycat.web.id',
+    sponsorUrl: 'https://github.com/sponsors/0xheycat',
+    timezone: 'WIB · UTC+7 (Indonesia)',
+  },
+  services: [
+    {
+      index: '01',
+      title: 'MCP Servers & Agent Tooling',
+      detail:
+        'Custom Model Context Protocol servers, isolated verification runtimes, and structured GitHub or workflow automation.',
+    },
+    {
+      index: '02',
+      title: 'Production Hardening & Visual QA',
+      detail:
+        'Deterministic codebase preflight audits (ProdSeal), OWASP/WCAG/CWV gates, and Playwright browser QA pipelines (Pursr).',
+    },
+    {
+      index: '03',
+      title: 'Next.js & Web3 Utilities',
+      detail:
+        'Fast App Router interfaces, Farcaster mini apps, and focused onchain developer utilities built for reliability.',
+    },
+  ],
   currentFocus: [
     'Hardening AI-assisted codebases with ProdSeal & Veriflow MCP',
     'Building reusable agent skills & browser QA loops with Pursr',

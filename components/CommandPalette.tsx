@@ -19,7 +19,22 @@ const staticItems: PaletteItem[] = [
   { id: 'sec-work', group: 'Navigate', label: 'Selected Work', hint: '#systems', href: '/#systems' },
   { id: 'sec-workflow', group: 'Navigate', label: 'Verification Process', hint: '#workflow', href: '/#workflow' },
   { id: 'sec-activity', group: 'Navigate', label: 'GitHub Activity', hint: '#activity', href: '/#activity' },
-  { id: 'sec-connect', group: 'Navigate', label: 'Collaborate & Links', hint: '#connect', href: '/#connect' },
+  { id: 'sec-connect', group: 'Navigate', label: 'Collaborate & Support', hint: '#connect', href: '/#connect' },
+  {
+    id: 'contact-email',
+    group: 'Collaborate',
+    label: `Email ${site.contact.email}`,
+    hint: site.contact.availability,
+    href: `mailto:${site.contact.email}`,
+  },
+  {
+    id: 'contact-sponsor',
+    group: 'Collaborate',
+    label: 'Sponsor on GitHub',
+    hint: 'GitHub Sponsors',
+    href: site.contact.sponsorUrl,
+    external: true,
+  },
   { id: 'llms-txt', group: 'AI & Docs', label: 'AI Directory (/llms.txt)', hint: 'Markdown index', href: '/llms.txt' },
   ...site.systems.map((system) => ({
     id: `proj-${system.name.toLowerCase().replace(/\s+/g, '-')}`,
@@ -98,7 +113,7 @@ export default function CommandPalette() {
       window.open(item.href, '_blank', 'noopener,noreferrer');
       return;
     }
-    if (item.href.startsWith('/#') || item.href === '/llms.txt') {
+    if (item.href.startsWith('/#') || item.href === '/llms.txt' || item.href.startsWith('mailto:')) {
       window.location.assign(item.href);
       return;
     }
@@ -156,7 +171,7 @@ export default function CommandPalette() {
                   setActiveIndex(0);
                 }}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Jump to project, demo, /llms.txt, or profile..."
+                placeholder="Jump to project, email, sponsor, or /llms.txt..."
                 aria-label="Search navigation commands"
                 className={styles.input}
               />
