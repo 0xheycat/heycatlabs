@@ -1,9 +1,0 @@
-{
-  "name": "HeyCatLabs",
-  "short_name": "HeyCatLabs",
-  "description": "Personal developer hub for 0xheycat.",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#07090f",
-  "theme_color": "#07090f"
-}

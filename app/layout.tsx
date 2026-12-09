@@ -3,8 +3,6 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { SITE_URL } from '@/lib/seo';
 import './globals.css';
-import './refinements.css';
-import './mobile-audit.css';
 
 const geistSans = Geist({
   subsets: ['latin'],
