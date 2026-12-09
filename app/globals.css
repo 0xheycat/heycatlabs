@@ -69,7 +69,9 @@ body {
     radial-gradient(circle at 88% 8%, rgb(from var(--cyan) r g b / 0.1), transparent 24rem),
     var(--bg);
   color: var(--text);
-  font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
   text-rendering: optimizeLegibility;
 }
 
@@ -133,11 +135,12 @@ a {
   width: calc(100% - 40px);
   max-width: var(--max);
   margin-inline: auto;
+  padding-block: 96px;
 }
 
 .hero-command,
 .footer-prompt {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
 .hero-command {
@@ -159,7 +162,7 @@ a {
   padding: 0 18px;
   border: 1px solid var(--line-strong);
   border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -184,12 +187,6 @@ a {
 .button-secondary:hover {
   border-color: var(--accent);
   color: var(--accent);
-}
-
-
-
-.section {
-  padding: 116px 0;
 }
 
 .footer-prompt {
@@ -218,10 +215,7 @@ a {
 @media (max-width: 640px) {
   .section {
     width: calc(100% - 24px);
-  }
-
-  .section {
-    padding: 82px 0;
+    padding-block: 76px;
   }
 
   .button {
@@ -233,23 +227,6 @@ a {
   .section {
     width: calc(100% - 18px);
   }
-}
-
-/* Typography & sizing overrides placed at the end of the `components` layer. */
-body {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.hero-command,
-.footer-prompt,
-.button {
-  font-family: var(--font-mono);
-}
-
-.section {
-  padding-block: 96px;
 }
 
 :where(a, button):focus-visible {

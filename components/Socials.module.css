@@ -1,4 +1,80 @@
 @layer components {
+  .collabStrip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding: 20px 22px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+
+  .collabInfo {
+    display: grid;
+    gap: 8px;
+    max-width: 640px;
+  }
+
+  .collabBadge {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 9px;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 3px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .collabInfo p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .inlineLink {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .collabActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .collabBtn {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 7px;
+    padding: 0 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .collabBtn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
   .connectIcons {
     display: flex;
     flex-wrap: wrap;
@@ -60,6 +136,10 @@
   }
 
   @media (max-width: 640px) {
+    .collabStrip {
+      padding: 16px;
+    }
+
     .connectIcons {
       gap: 10px;
     }

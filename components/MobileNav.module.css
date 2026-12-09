@@ -1,0 +1,68 @@
+@layer components {
+  .mobileNav {
+    display: none;
+    position: relative;
+  }
+
+  .menuButton {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .menuButton:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .drawer {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 60;
+    display: grid;
+    min-width: 210px;
+    padding: 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .drawer a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 12px;
+    border-radius: 4px;
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .drawer a:hover {
+    background: var(--surface-2);
+    color: var(--accent);
+  }
+
+  .githubLink {
+    margin-top: 4px;
+    border-top: 1px solid var(--line);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  @media (max-width: 1040px) {
+    .mobileNav {
+      display: block;
+    }
+  }
+}

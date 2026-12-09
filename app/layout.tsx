@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 
 const title = '0xheycat — MCP Servers, AI Agent Tools & Web3 Experiments';
 const description =
-  'Open-source MCP servers, AI agent tooling, browser and visual QA, GitHub automation, Discord tooling, and web3 experiments by 0xheycat (HeyCatLabs).';
+  'Open-source MCP servers, AI agent tooling, browser and visual QA, GitHub automation, isometric game skills, and web3 experiments by 0xheycat (HeyCatLabs).';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,13 +35,15 @@ export const metadata: Metadata = {
     'MCP server',
     'Model Context Protocol',
     'AI agent tools',
+    'ProdSeal',
+    'Veriflow MCP',
+    'Isometric Game Skills',
+    'Pursr',
     'GitHub MCP server',
     'browser automation',
     'visual QA',
     'accessibility audit',
-    'Discord automation',
     'web3 tools',
-    'Base airdrop checker',
     '0xheycat',
     'HeyCatLabs',
   ],
@@ -70,8 +72,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: 'dark light',
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#07090f' },
-    { media: '(prefers-color-scheme: light)', color: '#f7f8fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0a08' },
+    { media: '(prefers-color-scheme: light)', color: '#f3ecdc' },
   ],
 };
 

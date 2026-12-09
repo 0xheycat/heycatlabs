@@ -1,4 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
+import CommandPalette from './CommandPalette';
+import MobileNav from './MobileNav';
 import ThemeToggle from './ThemeToggle';
 import styles from './Navbar.module.css';
 
@@ -17,6 +19,7 @@ export default function Navbar() {
       </nav>
 
       <div className={styles.headerActions}>
+        <CommandPalette />
         <ThemeToggle />
         <a
           className={styles.headerLink}
@@ -26,6 +29,7 @@ export default function Navbar() {
         >
           GitHub <ArrowUpRight size={14} aria-hidden="true" />
         </a>
+        <MobileNav />
       </div>
     </header>
   );

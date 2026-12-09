@@ -1,4 +1,5 @@
 import { Check, CircleDot, GitPullRequestArrow, ShieldCheck } from 'lucide-react';
+import CopyCommandButton from './CopyCommandButton';
 import SectionHeader from './SectionHeader';
 import styles from './Workflow.module.css';
 
@@ -10,18 +11,33 @@ const steps = [
   },
   {
     number: '02',
-    title: 'Change',
-    description: 'Group related edits into a clear batch and keep the dependency surface small.',
+    title: 'Preflight',
+    description: 'Run ProdSeal static scans to catch security leaks, CSS traps, and gate bypasses before commit.',
   },
   {
     number: '03',
-    title: 'Check',
-    description: 'Run the typecheck, tests, lint, or production build that match the change.',
+    title: 'Verify',
+    description: 'Execute typecheck, tests, lint, and production builds inside isolated workspaces.',
   },
   {
     number: '04',
-    title: 'Review',
-    description: 'Attach the results to the pull request and check the default branch after merge.',
+    title: 'Ship',
+    description: 'Attach reproducible evidence to the pull request, verify live preview, and merge cleanly.',
+  },
+];
+
+const runnableCommands = [
+  {
+    comment: '# 1. deterministic preflight scan (zero-dependency)',
+    command: 'npx prodseal scan .',
+  },
+  {
+    comment: '# 2. headless visual & accessibility audit via Pursr',
+    command: 'npx pursr audit https://www.0xheycat.web.id',
+  },
+  {
+    comment: '# 3. fetch AI-native Markdown directory',
+    command: 'curl -s https://www.0xheycat.web.id/llms.txt',
   },
 ];
 
@@ -32,7 +48,7 @@ export default function Workflow() {
         index="02"
         eyebrow="Process"
         title="How repository changes are handled."
-        description="Inspect first, make a focused change, run the relevant checks, and keep the result attached to the work."
+        description="Inspect first, run deterministic preflight gates, verify in isolation, and ship with reproducible receipts."
       />
 
       <div className={styles.workflowLayout}>
@@ -40,29 +56,41 @@ export default function Workflow() {
           {steps.map((step) => (
             <article key={step.title}>
               <span>{step.number}</span>
-              <div><h3>{step.title}</h3><p>{step.description}</p></div>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </div>
             </article>
           ))}
         </div>
 
-        <div className={styles.codeWindow} aria-label="Repository workflow example">
+        <div className={styles.codeWindow} aria-label="Runnable verification commands">
           <div className={styles.windowBar}>
             <span className={styles.windowDots}><i /><i /><i /></span>
-            <span>example.ts</span>
+            <span>preflight.sh</span>
             <ShieldCheck size={15} aria-hidden="true" />
           </div>
           <div className={styles.codeBody}>
-            <p><span className={styles.codeComment}>// a simplified repository change</span></p>
-            <p><span className={styles.codeKey}>const</span> result = <span className={styles.codeFn}>await</span> repo.<span className={styles.codeFn}>update</span>({'{'}</p>
-            <p className={styles.indent}>scope: <span className={styles.codeString}>'focused-change'</span>,</p>
-            <p className={styles.indent}>checks: [<span className={styles.codeString}>'typecheck'</span>, <span className={styles.codeString}>'build'</span>],</p>
-            <p className={styles.indent}>recordResults: <span className={styles.codeKey}>true</span>,</p>
-            <p>{'}'});</p>
+            {runnableCommands.map((entry) => (
+              <div key={entry.command} className={styles.commandBlock}>
+                <p className={styles.codeComment}>{entry.comment}</p>
+                <div className={styles.commandRow}>
+                  <code>
+                    <span className={styles.promptPrefix}>$</span> {entry.command}
+                  </code>
+                  <CopyCommandButton
+                    value={entry.command}
+                    className={styles.copyBtn}
+                    ariaLabel={`Copy command ${entry.command}`}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
           <div className={styles.terminalOutput}>
-            <p><CircleDot size={14} aria-hidden="true" /><span>inspect</span><strong>repository read</strong></p>
-            <p><GitPullRequestArrow size={14} aria-hidden="true" /><span>change</span><strong>files committed</strong></p>
-            <p><Check size={14} aria-hidden="true" /><span>check</span><strong>build passed</strong></p>
+            <p><CircleDot size={14} aria-hidden="true" /><span>preflight</span><strong>P0=0 · deterministic score passed</strong></p>
+            <p><GitPullRequestArrow size={14} aria-hidden="true" /><span>verify</span><strong>preview build &amp; checks green</strong></p>
+            <p><Check size={14} aria-hidden="true" /><span>ship</span><strong>merged &amp; live verified</strong></p>
           </div>
         </div>
       </div>
