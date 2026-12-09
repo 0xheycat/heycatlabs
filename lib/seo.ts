@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://0xheycat.xyz';
+export const SITE_URL = 'https://www.0xheycat.web.id';
 
 export const seo = {
   title: '0xheycat — MCP Servers, AI Agent Tools & Web3 Experiments',

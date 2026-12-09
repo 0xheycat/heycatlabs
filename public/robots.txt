@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://0xheycat.xyz/sitemap.xml
+Sitemap: https://www.0xheycat.web.id/sitemap.xml

@@ -12,13 +12,13 @@ export type CaseStudy = {
 };
 
 export const caseStudies = {
-  purrVerify: {
-    title: 'Purr Verify MCP',
+  veriflowMcp: {
+    title: 'Veriflow MCP',
     category: 'Verification runtime',
     status: 'Active',
     summary:
       'A separate runtime for installing dependencies and running repository checks without mixing verification with repository mutation.',
-    repository: 'https://github.com/0xheycat/Purr-Verify-MCP',
+    repository: 'https://github.com/0xheycat/Veriflow-MCP',
     sections: [
       {
         title: 'Why it exists',
@@ -85,7 +85,7 @@ export const caseStudies = {
       {
         title: 'How it is used',
         paragraphs: [
-          'The usual flow is inspect, prepare one coherent batch, commit to a feature branch, verify the branch with Purr Verify MCP, and merge through a pull request.',
+          'The usual flow is inspect, prepare one coherent batch, commit to a feature branch, verify the branch with Veriflow MCP, and merge through a pull request.',
         ],
       },
       {

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { SITE_URL } from '@/lib/seo';
 import './globals.css';
 import './refinements.css';
 import './mobile-audit.css';
@@ -20,10 +21,9 @@ const geistMono = Geist_Mono({
 const title = '0xheycat — MCP Servers, AI Agent Tools & Web3 Experiments';
 const description =
   'Open-source MCP servers, AI agent tooling, browser and visual QA, GitHub automation, Discord tooling, and web3 experiments by 0xheycat (HeyCatLabs).';
-const siteUrl = 'https://0xheycat.xyz';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: '/',
   },

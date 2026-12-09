@@ -17,17 +17,38 @@ function resolveTheme(theme: Theme) {
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
+function readStoredTheme(): Theme {
+  try {
+    const stored = window.localStorage.getItem('theme');
+    if (stored === 'dark' || stored === 'light' || stored === 'system') {
+      return stored;
+    }
+    return 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+function writeStoredTheme(theme: Theme): boolean {
+  try {
+    window.localStorage.setItem('theme', theme);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>('system');
 
   useEffect(() => {
-    const saved = (localStorage.getItem('theme') as Theme | null) ?? 'system';
+    const saved = readStoredTheme();
     setTheme(saved);
     document.documentElement.dataset.theme = resolveTheme(saved);
 
     const media = window.matchMedia('(prefers-color-scheme: light)');
     const handleChange = () => {
-      if ((localStorage.getItem('theme') ?? 'system') === 'system') {
+      if (readStoredTheme() === 'system') {
         document.documentElement.dataset.theme = resolveTheme('system');
       }
     };
@@ -38,7 +59,7 @@ export default function ThemeToggle() {
 
   function selectTheme(next: Theme) {
     setTheme(next);
-    localStorage.setItem('theme', next);
+    writeStoredTheme(next);
     document.documentElement.dataset.theme = resolveTheme(next);
   }
 
