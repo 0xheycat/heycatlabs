@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import styles from './MobileNav.module.css';
 
@@ -8,29 +8,55 @@ const navLinks = [
   { href: '/#systems', label: 'Work' },
   { href: '/#workflow', label: 'Process' },
   { href: '/#activity', label: 'Activity' },
-  { href: '/#connect', label: 'Links' },
+  { href: '/#connect', label: 'Contact' },
   { href: '/llms.txt', label: '/llms.txt' },
 ];
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     if (!open) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        buttonRef.current?.focus();
+      }
       return;
     }
+
+    wasOpenRef.current = true;
+    const focusTimer = window.setTimeout(() => firstLinkRef.current?.focus(), 10);
+
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
+        event.preventDefault();
         setOpen(false);
       }
     }
+
+    function onPointerDown(event: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
   }, [open]);
 
   return (
-    <div className={styles.mobileNav}>
+    <div ref={containerRef} className={styles.mobileNav}>
       <button
+        ref={buttonRef}
         type="button"
         className={styles.menuButton}
         onClick={() => setOpen((prev) => !prev)}
@@ -43,8 +69,13 @@ export default function MobileNav() {
 
       {open ? (
         <nav id="mobile-nav-drawer" className={styles.drawer} aria-label="Mobile navigation">
-          {navLinks.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+          {navLinks.map((item, index) => (
+            <a
+              key={item.href}
+              ref={index === 0 ? firstLinkRef : undefined}
+              href={item.href}
+              onClick={() => setOpen(false)}
+            >
               {item.label}
             </a>
           ))}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, ExternalLink, GitFork, Package, Star } from 'lucide-react';
 import type { ProjectFilterGroup, ProjectItem } from '@/data/site';
@@ -24,6 +24,8 @@ const filterTabs: { id: ProjectFilterGroup; label: string }[] = [
   { id: 'infra', label: 'Infra' },
 ];
 
+const validFilterIds = new Set<ProjectFilterGroup>(filterTabs.map((tab) => tab.id));
+
 const statusStyles: Record<string, string | undefined> = {
   live: styles.statusLive,
   active: styles.statusActive,
@@ -33,6 +35,25 @@ const statusStyles: Record<string, string | undefined> = {
 export default function ProjectsClient({ projects }: { projects: EnrichedProject[] }) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilterGroup>('all');
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get('category') as ProjectFilterGroup | null;
+    if (initial && validFilterIds.has(initial)) {
+      setActiveFilter(initial);
+    }
+  }, []);
+
+  function selectFilter(next: ProjectFilterGroup) {
+    setActiveFilter(next);
+    const url = new URL(window.location.href);
+    if (next === 'all') {
+      url.searchParams.delete('category');
+    } else {
+      url.searchParams.set('category', next);
+    }
+    window.history.replaceState(null, '', url.toString());
+  }
+
   const visibleProjects =
     activeFilter === 'all'
       ? projects
@@ -40,7 +61,7 @@ export default function ProjectsClient({ projects }: { projects: EnrichedProject
 
   return (
     <>
-      <div className={styles.filterBar} role="tablist" aria-label="Filter projects by category">
+      <div className={styles.filterBar} role="group" aria-label="Filter projects by category">
         {filterTabs.map((tab) => {
           const count =
             tab.id === 'all'
@@ -51,10 +72,9 @@ export default function ProjectsClient({ projects }: { projects: EnrichedProject
             <button
               key={tab.id}
               type="button"
-              role="tab"
-              aria-selected={activeFilter === tab.id}
+              aria-pressed={activeFilter === tab.id}
               className={`${styles.filterTab} ${activeFilter === tab.id ? styles.filterTabActive : ''}`}
-              onClick={() => setActiveFilter(tab.id)}
+              onClick={() => selectFilter(tab.id)}
             >
               <span>{tab.label}</span>
               <small>{count}</small>

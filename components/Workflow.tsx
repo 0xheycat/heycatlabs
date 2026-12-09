@@ -66,7 +66,6 @@ export default function Workflow() {
 
         <div className={styles.codeWindow} aria-label="Runnable verification commands">
           <div className={styles.windowBar}>
-            <span className={styles.windowDots}><i /><i /><i /></span>
             <span>preflight.sh</span>
             <ShieldCheck size={15} aria-hidden="true" />
           </div>
