@@ -11,7 +11,7 @@ export const projects: StaticProject[] = [
     description: 'Personal developer hub for 0xheycat projects, experiments, and public identity.',
   },
   {
-    name: 'Purr Verify MCP',
+    name: 'Veriflow MCP',
     status: 'live',
     description: 'Runtime verification workflow for agent-driven repository work.',
   },

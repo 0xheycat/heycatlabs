@@ -51,9 +51,9 @@ const fallbackRepositories: GithubRepository[] = [
   },
   {
     id: 2,
-    name: 'Purr-Verify-MCP',
+    name: 'Veriflow-MCP',
     description: 'Runtime verification server for agent-driven development workflows.',
-    html_url: 'https://github.com/0xheycat/Purr-Verify-MCP',
+    html_url: 'https://github.com/0xheycat/Veriflow-MCP',
     homepage: null,
     language: 'TypeScript',
     stargazers_count: 0,

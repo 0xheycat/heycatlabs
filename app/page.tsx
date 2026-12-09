@@ -8,8 +8,7 @@ import TechStack from '@/components/TechStack';
 import Workflow from '@/components/Workflow';
 import { site } from '@/data/site';
 import { getGithubProfile, getGithubRepositories } from '@/lib/github';
-
-const siteUrl = 'https://0xheycat.xyz';
+import { SITE_URL } from '@/lib/seo';
 
 export default async function Home() {
   const [profileResult, repositoryResult] = await Promise.all([
@@ -28,13 +27,13 @@ export default async function Home() {
   const profileJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    url: siteUrl,
+    url: SITE_URL,
     name: '0xheycat — Projects and Public Work',
     mainEntity: {
       '@type': 'Person',
       name: '0xheycat',
       alternateName: 'HeyCat',
-      url: siteUrl,
+      url: SITE_URL,
       image: profile.avatar_url,
       description: site.description,
       sameAs: site.profiles.map((profileLink) => profileLink.href),

@@ -69,7 +69,7 @@ test('skip link is the first keyboard target', async ({ page }) => {
   await expect(skipLink).toBeVisible();
 });
 
-for (const path of ['/work/purr-verify', '/work/purr-github']) {
+for (const path of ['/work/veriflow-mcp', '/work/purr-github']) {
   test(`${path} renders without horizontal overflow`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);

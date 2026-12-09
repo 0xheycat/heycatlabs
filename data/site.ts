@@ -71,10 +71,10 @@ export const site = {
   systems: [
     {
       index: '01',
-      name: 'Purr Verify MCP',
-      repoNames: ['Purr-Verify-MCP'],
-      href: 'https://github.com/0xheycat/Purr-Verify-MCP',
-      caseStudyHref: '/work/purr-verify',
+      name: 'Veriflow MCP',
+      repoNames: ['Veriflow-MCP', 'Purr-Verify-MCP'],
+      href: 'https://github.com/0xheycat/Veriflow-MCP',
+      caseStudyHref: '/work/veriflow-mcp',
       status: 'live',
       category: 'verification runtime',
       description:

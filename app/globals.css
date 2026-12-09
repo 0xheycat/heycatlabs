@@ -60,7 +60,7 @@ html {
 body {
   width: 100%;
   max-width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   overflow-x: clip;
   background:
@@ -235,11 +235,9 @@ a {
 }
 
 /* Typography & sizing overrides.
-   Relocated from a top-of-file !important block to the end of the
-   `components` layer, so they win by layer + source order instead of
-   !important. `.hero-metrics strong` font-size is intentionally NOT
-   repeated here so refinements.css keeps ownership (matches the prior
-   effective cascade, where its later !important won). */
+   Placed at the end of the `components` layer so they win by layer and
+   source order. `.hero-metrics strong` font-size is intentionally left in
+   refinements.css so it retains cascade ownership. */
 body {
   font-family: var(--font-sans);
   font-size: 16px;
