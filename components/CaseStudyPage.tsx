@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, ArrowUpRight, Heart, Mail } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Heart, Send } from 'lucide-react';
 import type { CaseStudy } from '@/data/case-studies';
 import { site } from '@/data/site';
 import PageShell from './PageShell';
@@ -25,14 +25,9 @@ export default function CaseStudyPage({ project }: { project: CaseStudy }) {
             >
               Repository <ArrowUpRight size={15} aria-hidden="true" />
             </a>
-            <a
-              className="button button-secondary"
-              href={site.contact.sponsorUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Heart size={14} aria-hidden="true" /> Sponsor on GitHub
-            </a>
+            <Link className="button button-secondary" href={site.contact.contactHref}>
+              <Send size={14} aria-hidden="true" /> Contact for work
+            </Link>
           </div>
         </header>
 
@@ -59,16 +54,16 @@ export default function CaseStudyPage({ project }: { project: CaseStudy }) {
             <p>Need similar MCP tooling, hardening audits, or custom agent workflows?</p>
           </div>
           <div className={styles.ctaLinks}>
-            <a className="button button-primary" href={`mailto:${site.contact.email}`}>
-              <Mail size={14} aria-hidden="true" /> {site.contact.email}
-            </a>
+            <Link className="button button-primary" href={site.contact.contactHref}>
+              <Send size={14} aria-hidden="true" /> Request a project
+            </Link>
             <a
               className="button button-secondary"
               href={site.contact.sponsorUrl}
               target="_blank"
               rel="noreferrer"
             >
-              <Heart size={14} aria-hidden="true" /> Sponsor
+              <Heart size={14} aria-hidden="true" /> Sponsor on GitHub
             </a>
           </div>
         </aside>

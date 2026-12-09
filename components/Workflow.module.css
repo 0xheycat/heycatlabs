@@ -58,7 +58,7 @@
 
   .windowBar {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: 1fr auto;
     align-items: center;
     gap: 12px;
     min-height: 43px;
@@ -246,7 +246,7 @@
   }
 
   .windowBar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .windowBar > span:nth-child(2) {

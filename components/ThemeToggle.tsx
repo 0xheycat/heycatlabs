@@ -17,6 +17,17 @@ function resolveTheme(theme: Theme) {
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
+function applyThemeWithoutFlash(resolved: 'dark' | 'light') {
+  const root = document.documentElement;
+  root.classList.add('theme-switching');
+  root.dataset.theme = resolved;
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      root.classList.remove('theme-switching');
+    });
+  });
+}
+
 function readStoredTheme(): Theme {
   try {
     const stored = window.localStorage.getItem('theme');
@@ -49,7 +60,7 @@ export default function ThemeToggle() {
     const media = window.matchMedia('(prefers-color-scheme: light)');
     const handleChange = () => {
       if (readStoredTheme() === 'system') {
-        document.documentElement.dataset.theme = resolveTheme('system');
+        applyThemeWithoutFlash(resolveTheme('system'));
       }
     };
 
@@ -60,7 +71,7 @@ export default function ThemeToggle() {
   function selectTheme(next: Theme) {
     setTheme(next);
     writeStoredTheme(next);
-    document.documentElement.dataset.theme = resolveTheme(next);
+    applyThemeWithoutFlash(resolveTheme(next));
   }
 
   return (

@@ -1,14 +1,7 @@
 @layer components {
-  /* Scoped keyframes — CSS Modules rewrites animation names. */
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
-
   .siteHeader {
     position: sticky;
-    top: 14px;
+    top: 12px;
     z-index: 50;
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -17,23 +10,23 @@
     width: calc(100% - 40px);
     max-width: var(--max);
     margin-inline: auto;
-    margin-top: 14px;
-    padding: 10px 12px;
+    margin-top: 12px;
+    padding: 8px 12px;
     border: 1px solid var(--line);
-    border-radius: 6px;
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: blur(18px);
-    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.18);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(14px);
   }
 
   .wordmark {
     display: inline-flex;
+    min-height: 40px;
     align-items: center;
     white-space: nowrap;
     font-family: var(--font-mono);
-    font-size: 0.94rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .wordmark > span:first-child {
@@ -45,77 +38,62 @@
   }
 
   .wordmark i {
-    width: 7px;
-    height: 15px;
-    margin-left: 5px;
-    background: var(--accent);
-    animation: blink 1.15s steps(2, start) infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .wordmark i {
-      animation: none;
-    }
+    display: none;
   }
 
   .siteNav {
     display: flex;
     justify-content: center;
-    gap: 30px;
+    gap: 28px;
   }
 
   .siteNav a {
     position: relative;
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
     color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-  }
-
-  .siteNav a::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    bottom: -7px;
-    left: 0;
-    height: 1px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 180ms ease;
-  }
-
-  .siteNav a:hover {
-    color: var(--text);
-  }
-
-  .siteNav a:hover::after {
-    transform: scaleX(1);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 500;
+    transition: color 150ms var(--ease-out);
   }
 
   .headerActions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .headerLink {
     display: inline-flex;
-    min-height: 38px;
+    min-height: 40px;
     align-items: center;
-    gap: 7px;
-    padding: 0 13px;
+    gap: 6px;
+    padding: 0 12px;
     border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    font-weight: 700;
-    transition: border-color 180ms ease, color 180ms ease;
+    border-radius: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out);
   }
 
-  .headerLink:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+  @media (hover: hover) and (pointer: fine) {
+    .siteNav a:hover {
+      color: var(--text);
+    }
+
+    .headerLink:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+
+  @media (pointer: coarse) {
+    .headerLink {
+      min-height: 44px;
+    }
   }
 
   @media (max-width: 1040px) {
@@ -131,8 +109,8 @@
   @media (max-width: 640px) {
     .siteHeader {
       width: calc(100% - 24px);
-      top: 9px;
-      padding: 8px;
+      top: 8px;
+      padding: 6px 8px;
     }
 
     .headerLink {
@@ -146,7 +124,7 @@
     }
 
     .wordmark {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
     }
   }
 }

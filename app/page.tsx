@@ -4,7 +4,6 @@ import Hero from '@/components/Hero';
 import PageShell from '@/components/PageShell';
 import Projects from '@/components/Projects';
 import Socials from '@/components/Socials';
-import TechStack from '@/components/TechStack';
 import Workflow from '@/components/Workflow';
 import { site } from '@/data/site';
 import { getGithubProfile, getGithubRepositories } from '@/lib/github';
@@ -29,6 +28,9 @@ export default async function Home() {
   const totalStars = publicRepositories.reduce(
     (sum, repository) => sum + repository.stargazers_count,
     0,
+  );
+  const isometricRepo = publicRepositories.find(
+    (repository) => repository.name.toLowerCase() === 'isometric-game-skills',
   );
   const languageCount = new Set(
     publicRepositories
@@ -66,16 +68,15 @@ export default async function Home() {
       />
       <Hero
         profile={profile}
-        repositories={publicRepositories}
-        githubAvailable={githubAvailable}
+        topRepoStars={githubAvailable && isometricRepo ? isometricRepo.stargazers_count : null}
+        prodsealVersion={prodsealNpm.version}
       />
-      <TechStack />
-      <CurrentFocus />
       <Projects
         repositories={publicRepositories}
         githubAvailable={githubAvailable}
         prodsealNpm={prodsealNpm}
       />
+      <CurrentFocus />
       <Workflow />
       <Activity
         repositories={publicRepositories.slice(0, 6)}

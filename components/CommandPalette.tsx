@@ -19,13 +19,13 @@ const staticItems: PaletteItem[] = [
   { id: 'sec-work', group: 'Navigate', label: 'Selected Work', hint: '#systems', href: '/#systems' },
   { id: 'sec-workflow', group: 'Navigate', label: 'Verification Process', hint: '#workflow', href: '/#workflow' },
   { id: 'sec-activity', group: 'Navigate', label: 'GitHub Activity', hint: '#activity', href: '/#activity' },
-  { id: 'sec-connect', group: 'Navigate', label: 'Collaborate & Support', hint: '#connect', href: '/#connect' },
+  { id: 'sec-connect', group: 'Navigate', label: 'Contact & Links', hint: '#connect', href: '/#connect' },
   {
-    id: 'contact-email',
+    id: 'contact-form',
     group: 'Collaborate',
-    label: `Email ${site.contact.email}`,
+    label: 'Contact for work (Project inquiry form)',
     hint: site.contact.availability,
-    href: `mailto:${site.contact.email}`,
+    href: site.contact.contactHref,
   },
   {
     id: 'contact-sponsor',
@@ -71,7 +71,10 @@ export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const wasOpenRef = useRef(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -91,19 +94,44 @@ export default function CommandPalette() {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
         setOpen((prev) => !prev);
-      } else if (event.key === 'Escape') {
+      } else if (event.key === 'Escape' && open) {
+        event.preventDefault();
         setOpen(false);
+      } else if (event.key === 'Tab' && open && panelRef.current) {
+        const focusables = panelRef.current.querySelectorAll<HTMLElement>(
+          'input, button, a[href], [tabindex]:not([tabindex="-1"])',
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     if (open) {
+      wasOpenRef.current = true;
       setQuery('');
       setActiveIndex(0);
-      window.setTimeout(() => inputRef.current?.focus(), 10);
+      const prevOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const timer = window.setTimeout(() => inputRef.current?.focus(), 10);
+      return () => {
+        window.clearTimeout(timer);
+        document.body.style.overflow = prevOverflow;
+      };
+    } else if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      triggerRef.current?.focus();
     }
   }, [open]);
 
@@ -113,7 +141,7 @@ export default function CommandPalette() {
       window.open(item.href, '_blank', 'noopener,noreferrer');
       return;
     }
-    if (item.href.startsWith('/#') || item.href === '/llms.txt' || item.href.startsWith('mailto:')) {
+    if (item.href.startsWith('/#') || item.href === '/llms.txt') {
       window.location.assign(item.href);
       return;
     }
@@ -136,6 +164,7 @@ export default function CommandPalette() {
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         className={styles.trigger}
         onClick={() => setOpen(true)}
@@ -159,7 +188,7 @@ export default function CommandPalette() {
             }
           }}
         >
-          <div className={styles.panel}>
+          <div ref={panelRef} className={styles.panel}>
             <div className={styles.searchBar}>
               <Command size={15} aria-hidden="true" className={styles.searchIcon} />
               <input
@@ -171,7 +200,7 @@ export default function CommandPalette() {
                   setActiveIndex(0);
                 }}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Jump to project, email, sponsor, or /llms.txt..."
+                placeholder="Jump to project, contact form, sponsor, or /llms.txt..."
                 aria-label="Search navigation commands"
                 className={styles.input}
               />
@@ -181,7 +210,7 @@ export default function CommandPalette() {
                 className={styles.closeBtn}
                 aria-label="Close quick navigation"
               >
-                <X size={15} aria-hidden="true" />
+                <X size={16} aria-hidden="true" />
               </button>
             </div>
 

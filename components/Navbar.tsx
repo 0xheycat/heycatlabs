@@ -8,14 +8,14 @@ export default function Navbar() {
   return (
     <header className={styles.siteHeader}>
       <a className={styles.wordmark} href="/#top" aria-label="0xheycat home">
-        <span>/</span>heycat<span>/labs</span><i aria-hidden="true" />
+        <span>/</span>heycat<span>/labs</span>
       </a>
 
       <nav className={styles.siteNav} aria-label="Primary navigation">
         <a href="/#systems">Work</a>
         <a href="/#workflow">Process</a>
         <a href="/#activity">Activity</a>
-        <a href="/#connect">Links</a>
+        <a href="/#connect">Contact</a>
       </nav>
 
       <div className={styles.headerActions}>

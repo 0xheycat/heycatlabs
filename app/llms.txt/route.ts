@@ -32,7 +32,7 @@ export function GET() {
 - Website: ${SITE_URL}
 - GitHub: https://github.com/0xheycat
 - Availability: ${site.contact.availability}
-- Contact: ${site.contact.email}
+- Work Inquiries: ${SITE_URL}${site.contact.contactHref}
 - Sponsor: ${site.contact.sponsorUrl}
 - Timezone: ${site.contact.timezone}
 
