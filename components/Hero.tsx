@@ -1,5 +1,6 @@
 import { AlertCircle, ArrowDown, ArrowUpRight, CheckCircle2, Terminal } from 'lucide-react';
 import { site } from '@/data/site';
+import { formatDate } from '@/lib/format';
 import type { GithubProfile, GithubRepository } from '@/lib/github';
 import styles from './Hero.module.css';
 
@@ -8,14 +9,6 @@ type HeroProps = {
   repositories: GithubRepository[];
   githubAvailable: boolean;
 };
-
-function formatDate(value: string) {
-  return new Intl.DateTimeFormat('en', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  }).format(new Date(value));
-}
 
 export default function Hero({ profile, repositories, githubAvailable }: HeroProps) {
   const latest = githubAvailable ? repositories[0] : undefined;
@@ -34,7 +27,7 @@ export default function Hero({ profile, repositories, githubAvailable }: HeroPro
           <span>{githubAvailable ? 'GitHub data available' : 'GitHub data temporarily unavailable'}</span>
         </div>
 
-        <p className={styles.heroKicker}>Independent developer · MCP · automation · web3</p>
+        <p className={styles.heroKicker}>Independent developer · MCP · agent QA · web3</p>
         <h1>{site.title}</h1>
         <p className={styles.heroDescription}>{site.description}</p>
 

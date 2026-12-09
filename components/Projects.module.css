@@ -1,4 +1,139 @@
 @layer components {
+  .stackBanner {
+    margin-bottom: 26px;
+    border: 1px solid var(--line-strong);
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+  }
+
+  .stackHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+    font-family: var(--font-mono);
+  }
+
+  .stackHeader span {
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stackHeader small {
+    color: var(--muted);
+    font-size: 0.68rem;
+  }
+
+  .stackPipeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stackNode {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 18px;
+    border-right: 1px solid var(--line);
+    transition: background 180ms ease;
+  }
+
+  .stackNode:last-child {
+    border-right: 0;
+  }
+
+  .stackNode:hover {
+    background: var(--surface-2);
+  }
+
+  .stackNodeTop {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  .stackNodeTop span {
+    color: var(--accent);
+  }
+
+  .stackNodeTop small {
+    color: var(--muted);
+  }
+
+  .stackArrow {
+    margin-left: auto;
+    color: var(--muted);
+  }
+
+  .stackNode strong {
+    font-family: var(--font-mono);
+    font-size: 0.96rem;
+    color: var(--text);
+  }
+
+  .stackNode p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .filterBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .filterTab {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 8px;
+    padding: 0 13px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+  }
+
+  .filterTab small {
+    color: var(--muted);
+    font-size: 0.66rem;
+  }
+
+  .filterTab:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .filterTabActive {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .filterTabActive small {
+    color: var(--bg);
+    opacity: 0.85;
+  }
+
   .systemsGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8,7 +143,7 @@
 
   .systemCard {
     display: flex;
-    min-height: 420px;
+    min-height: 380px;
     flex-direction: column;
     justify-content: space-between;
     padding: 30px;
@@ -40,7 +175,7 @@
 
   .systemIndex {
     color: var(--muted);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
   }
 
@@ -48,7 +183,7 @@
     padding: 5px 8px;
     border: 1px solid var(--line-strong);
     border-radius: 2px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 0.62rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -66,13 +201,13 @@
   }
 
   .systemCopy {
-    margin: 44px 0 34px;
+    margin: 38px 0 30px;
   }
 
   .systemCopy > p {
     margin: 0 0 12px;
     color: var(--accent);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 0.68rem;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -80,17 +215,18 @@
 
   .systemCopy h3 {
     margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2rem, 3.5vw, 3.35rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
+    font-family: var(--font-mono);
+    font-size: clamp(1.55rem, 2.5vw, 2.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
   }
 
   .systemCopy > span {
     display: block;
     max-width: 570px;
-    margin-top: 18px;
+    margin-top: 16px;
     color: var(--muted);
+    font-size: 0.94rem;
     line-height: 1.7;
   }
 
@@ -106,7 +242,7 @@
     border: 1px solid var(--line);
     border-radius: 2px;
     color: var(--text-soft);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 0.66rem;
   }
 
@@ -116,7 +252,7 @@
     padding-top: 18px;
     border-top: 1px solid var(--line);
     color: var(--muted);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 0.68rem;
   }
 
@@ -132,14 +268,19 @@
     gap: 5px;
   }
 
+  .starHighlight {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .proofChip {
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+
   .systemFooter a {
     color: var(--accent);
     font-weight: 800;
-  }
-
-  .dataNote {
-    color: var(--muted);
-    font-style: normal;
   }
 
   .systemLinks {
@@ -152,6 +293,10 @@
     font-weight: 700;
   }
 
+  .liveAction {
+    color: var(--green);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .systemCard {
       animation: rise 620ms ease both;
@@ -160,6 +305,25 @@
     @keyframes rise {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  @media (max-width: 900px) {
+    .stackPipeline {
+      grid-template-columns: 1fr;
+    }
+
+    .stackNode {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stackNode:last-child {
+      border-bottom: 0;
+    }
+
+    .stackArrow {
+      display: none;
     }
   }
 
@@ -176,7 +340,7 @@
     }
 
     .systemCopy {
-      margin-top: 34px;
+      margin-top: 30px;
     }
 
     .systemFooter {
@@ -189,29 +353,6 @@
       flex-wrap: wrap;
       justify-content: flex-start;
     }
-  }
-
-  .systemIndex,
-  .status,
-  .systemCopy > p,
-  .systemCapabilities span,
-  .systemFooter {
-    font-family: var(--font-mono);
-  }
-
-  .systemCard {
-    min-height: 380px;
-  }
-
-  .systemCopy h3 {
-    font-family: var(--font-mono);
-    font-size: clamp(1.55rem, 2.5vw, 2.45rem);
-    line-height: 1.12;
-    letter-spacing: -0.035em;
-  }
-
-  .systemCopy > span {
-    font-size: 0.94rem;
   }
 }
 

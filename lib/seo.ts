@@ -1,11 +1,5 @@
 export const SITE_URL = 'https://www.0xheycat.web.id';
 
-export const seo = {
-  title: '0xheycat — MCP Servers, AI Agent Tools & Web3 Experiments',
-  description:
-    'Open-source MCP servers, AI agent tooling, browser and visual QA, GitHub automation, and web3 experiments by 0xheycat (HeyCatLabs).',
-};
-
 type SoftwareApplicationInput = {
   name: string;
   description: string;

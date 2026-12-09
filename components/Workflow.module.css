@@ -92,28 +92,71 @@
   .windowDots i:nth-child(3) { background: #48c96b; opacity: 1; }
 
   .codeBody {
-    padding: 30px;
+    display: grid;
+    gap: 18px;
+    padding: 24px;
     background: #070604;
     color: #e9e2d0;
     font-family: var(--font-mono);
-    font-size: clamp(0.76rem, 1.2vw, 0.9rem);
-    line-height: 1.85;
-    overflow-x: auto;
+    font-size: clamp(0.74rem, 1.1vw, 0.84rem);
+    line-height: 1.7;
   }
 
-  .codeBody p {
-    min-width: max-content;
+  .commandBlock {
+    display: grid;
+    gap: 6px;
+  }
+
+  .codeComment {
     margin: 0;
+    color: #8b8478;
+    font-size: 0.72rem;
   }
 
-  .indent {
-    padding-left: 28px;
+  .commandRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid rgba(242, 236, 217, 0.12);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.03);
   }
 
-  .codeComment { color: #706b61; }
-  .codeKey { color: #ff7d72; }
-  .codeFn { color: #d6a8ff; }
-  .codeString { color: #9fd7ff; }
+  .commandRow code {
+    overflow-x: auto;
+    white-space: nowrap;
+    color: #f2ecd9;
+    font-family: var(--font-mono);
+  }
+
+  .promptPrefix {
+    color: #f3a51f;
+    user-select: none;
+  }
+
+  .copyBtn {
+    display: inline-flex;
+    flex: 0 0 auto;
+    min-height: 30px;
+    align-items: center;
+    gap: 6px;
+    padding: 0 9px;
+    border: 1px solid rgba(242, 236, 217, 0.18);
+    border-radius: 3px;
+    background: transparent;
+    color: #cec5ae;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    cursor: pointer;
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .copyBtn:hover {
+    border-color: #f3a51f;
+    color: #f3a51f;
+  }
 
   .terminalOutput {
     display: grid;
@@ -158,7 +201,7 @@
 
   @media (max-width: 820px) {
     .terminalOutput p {
-      grid-template-columns: auto minmax(48px, 70px) minmax(0, 1fr);
+      grid-template-columns: auto minmax(56px, 76px) minmax(0, 1fr);
     }
   }
 
@@ -168,7 +211,16 @@
     }
 
     .codeBody {
-      padding: 22px;
+      padding: 18px;
+    }
+
+    .commandRow {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .copyBtn {
+      align-self: flex-end;
     }
 
     .terminalOutput p {

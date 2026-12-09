@@ -32,24 +32,44 @@
     border-left: 1px solid var(--line);
   }
 
-  .focusList article {
-    min-height: 130px;
+  .shippedCard {
+    display: flex;
+    flex-direction: column;
+    min-height: 146px;
     padding: 18px;
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--surface) 72%, transparent);
+    transition: background 180ms ease, border-color 180ms ease;
   }
 
-  .focusList article > span {
+  .shippedCard:hover {
+    background: var(--surface-2);
+  }
+
+  .shippedTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     font-family: var(--font-mono);
-    color: var(--muted);
-    font-size: 0.68rem;
+    color: var(--accent);
+    font-size: 0.66rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
   }
 
-  .focusList p {
-    margin: 24px 0 0;
+  .shippedCard h3 {
+    margin: 14px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.96rem;
+    color: var(--text);
+  }
+
+  .shippedCard p {
+    margin: 8px 0 0;
     color: var(--text-soft);
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     line-height: 1.55;
   }
 

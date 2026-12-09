@@ -8,12 +8,14 @@ import TechStack from '@/components/TechStack';
 import Workflow from '@/components/Workflow';
 import { site } from '@/data/site';
 import { getGithubProfile, getGithubRepositories } from '@/lib/github';
+import { getNpmPackageStats } from '@/lib/npm';
 import { SITE_URL } from '@/lib/seo';
 
 export default async function Home() {
-  const [profileResult, repositoryResult] = await Promise.all([
+  const [profileResult, repositoryResult, prodsealNpm] = await Promise.all([
     getGithubProfile(),
     getGithubRepositories(),
+    getNpmPackageStats('prodseal', '1.0.1'),
   ]);
 
   const profile = profileResult.data;
@@ -23,6 +25,19 @@ export default async function Home() {
   const publicRepositories = repositories
     .filter((repository) => !repository.fork && !repository.archived)
     .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
+
+  const totalStars = publicRepositories.reduce(
+    (sum, repository) => sum + repository.stargazers_count,
+    0,
+  );
+  const languageCount = new Set(
+    publicRepositories
+      .map((repository) => repository.language)
+      .filter((language): language is string => Boolean(language)),
+  ).size;
+  const liveToolsCount = site.systems.filter(
+    (system) => system.status === 'live' || Boolean(system.liveHref),
+  ).length;
 
   const profileJsonLd = {
     '@context': 'https://schema.org',
@@ -56,11 +71,17 @@ export default async function Home() {
       />
       <TechStack />
       <CurrentFocus />
-      <Projects repositories={publicRepositories} githubAvailable={githubAvailable} />
+      <Projects
+        repositories={publicRepositories}
+        githubAvailable={githubAvailable}
+        prodsealNpm={prodsealNpm}
+      />
       <Workflow />
       <Activity
-        profile={profile}
         repositories={publicRepositories.slice(0, 6)}
+        totalStars={totalStars}
+        languageCount={languageCount}
+        liveToolsCount={liveToolsCount}
         githubAvailable={githubAvailable}
       />
       <Socials />
