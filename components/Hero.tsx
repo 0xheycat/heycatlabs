@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRevealLink, CursorEdgeGlowLink } from '@/components/microkit';
 import { site } from '@/data/site';
 import type { GithubProfile } from '@/lib/github';
 import styles from './Hero.module.css';
@@ -18,12 +19,13 @@ export default function Hero({ profile, topRepoStars, prodsealVersion }: HeroPro
         <p className={styles.heroDescription}>{site.description}</p>
 
         <div className={styles.heroActions}>
-          <a className="button button-primary" href="#systems">
-            View work <ArrowRight size={15} aria-hidden="true" />
-          </a>
-          <a className="button button-secondary" href="#connect">
-            Contact for work
-          </a>
+          <CursorEdgeGlowLink
+            href="#systems"
+            icon={<ArrowRight size={15} aria-hidden="true" />}
+          >
+            View work
+          </CursorEdgeGlowLink>
+          <ArrowRevealLink href="#connect">Contact for work</ArrowRevealLink>
           <a
             className={styles.ghostLink}
             href={profile.html_url}

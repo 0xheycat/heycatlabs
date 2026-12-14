@@ -1,0 +1,153 @@
+@layer components {
+  .socialHighlightGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .socialHighlightCard {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 7px;
+    min-height: 76px;
+    padding: 16px 12px 13px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-soft);
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 4%, transparent);
+    transition:
+      border-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .socialHighlightGlow {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 80% 90% at 50% -4%,
+      color-mix(in srgb, var(--social-highlight) 32%, transparent) 0%,
+      color-mix(in srgb, var(--social-highlight) 12%, transparent) 44%,
+      transparent 78%
+    );
+    opacity: 0.22;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .socialHighlightBeam {
+    position: absolute;
+    top: 4px;
+    right: 12px;
+    left: 12px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--social-highlight);
+    opacity: 0.32;
+    transform: scaleX(0.92);
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .socialHighlightIcon {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    color: var(--text-soft);
+    opacity: 0.88;
+    transform: scale(0.96);
+    transition:
+      color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .socialHighlightLabel {
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .socialHighlightCard:hover {
+      border-color: color-mix(in srgb, var(--social-highlight) 42%, var(--line-strong));
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent),
+        0 10px 24px rgba(0, 0, 0, 0.2),
+        0 0 20px color-mix(in srgb, var(--social-highlight) 16%, transparent);
+    }
+
+    .socialHighlightCard:hover .socialHighlightGlow {
+      opacity: 1;
+    }
+
+    .socialHighlightCard:hover .socialHighlightBeam {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .socialHighlightCard:hover .socialHighlightIcon {
+      color: var(--social-highlight);
+      opacity: 1;
+      transform: scale(1.04);
+    }
+  }
+
+  .socialHighlightCard:focus-visible {
+    border-color: var(--accent);
+    background: var(--surface-2);
+    color: var(--text);
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .socialHighlightCard:focus-visible .socialHighlightGlow,
+  .socialHighlightCard:focus-visible .socialHighlightBeam {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .socialHighlightCard:focus-visible .socialHighlightIcon {
+    color: var(--social-highlight);
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  @media (max-width: 640px) {
+    .socialHighlightGrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 380px) {
+    .socialHighlightGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .socialHighlightCard,
+    .socialHighlightGlow,
+    .socialHighlightBeam,
+    .socialHighlightIcon {
+      transition-duration: 0.01ms;
+    }
+  }
+}

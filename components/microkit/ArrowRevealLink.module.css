@@ -1,0 +1,123 @@
+@layer components {
+  .arrowReveal {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 260ms var(--ease-out),
+      border-color 260ms var(--ease-out),
+      color 260ms var(--ease-out),
+      transform 140ms var(--ease-out);
+  }
+
+  .arrowReveal:active {
+    transform: scale(0.97);
+  }
+
+  .arrowRevealLabel {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition:
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 200ms ease;
+  }
+
+  .arrowRevealIcon {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg);
+    opacity: 0;
+    transform: translateX(-72px);
+    transition:
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 220ms ease;
+  }
+
+  .arrowRevealIcon svg {
+    display: block;
+    width: 44px;
+    height: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .arrowReveal:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .arrowReveal:hover .arrowRevealLabel {
+      opacity: 0;
+      transform: translateX(115%);
+    }
+
+    .arrowReveal:hover .arrowRevealIcon {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .arrowReveal:focus-visible {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .arrowReveal:focus-visible .arrowRevealLabel {
+    opacity: 0;
+    transform: translateX(115%);
+  }
+
+  .arrowReveal:focus-visible .arrowRevealIcon {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @media (max-width: 640px) {
+    .arrowReveal {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrowRevealLabel,
+    .arrowRevealIcon {
+      transition: none;
+    }
+
+    .arrowReveal:hover .arrowRevealLabel,
+    .arrowReveal:focus-visible .arrowRevealLabel {
+      opacity: 1;
+      transform: none;
+    }
+
+    .arrowRevealIcon {
+      display: none;
+    }
+  }
+}

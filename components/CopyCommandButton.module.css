@@ -1,0 +1,130 @@
+@layer components {
+  .copyConfirmBtn {
+    appearance: none;
+    display: inline-flex;
+    flex: 0 0 auto;
+    min-height: 30px;
+    align-items: center;
+    gap: 6px;
+    padding: 0 11px 0 9px;
+    border: 1px solid rgba(242, 236, 217, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #cec5ae;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .copyConfirmBtn[data-state='idle']:hover {
+      border-color: var(--accent);
+      background: rgba(243, 165, 31, 0.12);
+      color: var(--accent);
+    }
+  }
+
+  .copyConfirmBtn:active {
+    transform: scale(0.95);
+  }
+
+  .copyConfirmBtn[data-state='copied'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #0b0a08;
+  }
+
+  .copyConfirmBtn[data-state='failed'] {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: #0b0a08;
+  }
+
+  .copyConfirmBtn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .copyConfirmGlyph {
+    display: grid;
+    flex: none;
+  }
+
+  .copyConfirmGlyph[data-bump='a'] {
+    animation: copy-confirm-bump-a 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .copyConfirmGlyph[data-bump='b'] {
+    animation: copy-confirm-bump-b 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .copyConfirmLabel {
+    display: grid;
+    overflow: hidden;
+    margin-block: -2px;
+    padding-block: 2px;
+  }
+
+  .copyConfirmText {
+    grid-area: 1 / 1;
+    justify-self: start;
+    white-space: nowrap;
+    transition:
+      opacity 220ms ease,
+      transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .copyConfirmText[data-active='false'] {
+    opacity: 0;
+  }
+
+  .copyConfirmText:first-child[data-active='false'] {
+    transform: translateY(-110%);
+  }
+
+  .copyConfirmText:last-child[data-active='false'] {
+    transform: translateY(110%);
+  }
+
+  .copyConfirmStatus {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @keyframes copy-confirm-bump-a {
+    40% {
+      transform: scale(1.22);
+    }
+  }
+
+  @keyframes copy-confirm-bump-b {
+    40% {
+      transform: scale(1.22);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copyConfirmBtn:active,
+    .copyConfirmText:first-child[data-active='false'],
+    .copyConfirmText:last-child[data-active='false'] {
+      transform: none;
+    }
+
+    .copyConfirmGlyph[data-bump] {
+      animation: none;
+    }
+  }
+}

@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { CheckCircle2, Loader2, Send } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { CheckCircle2, Send } from 'lucide-react';
+import { CompleteSpinnerButton, type CompleteButtonState } from '@/components/microkit';
 import styles from './ContactForm.module.css';
 
 type FormValues = {
@@ -61,10 +62,17 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'sent' | 'error'>('idle');
   const [serverMessage, setServerMessage] = useState('');
+  const [shakeCount, setShakeCount] = useState(0);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (status !== 'sent') return;
+    const timer = window.setTimeout(() => setStatus('idle'), 2600);
+    return () => window.clearTimeout(timer);
+  }, [status]);
 
   function updateField(field: keyof FormValues, nextValue: string) {
     setValues((prev) => ({ ...prev, [field]: nextValue }));
@@ -96,6 +104,7 @@ export default function ContactForm() {
     const hasError = Boolean(nextErrors.name || nextErrors.email || nextErrors.message);
     if (hasError) {
       setErrors(nextErrors);
+      setShakeCount((count) => count + 1);
       if (nextErrors.name) nameRef.current?.focus();
       else if (nextErrors.email) emailRef.current?.focus();
       else if (nextErrors.message) messageRef.current?.focus();
@@ -130,6 +139,10 @@ export default function ContactForm() {
     }
   }
 
+  const shakeToken = shakeCount > 0 ? (shakeCount % 2 ? 'a' : 'b') : undefined;
+  const buttonState: CompleteButtonState =
+    status === 'submitting' ? 'loading' : status === 'sent' ? 'done' : 'idle';
+
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate aria-label="Project inquiry form">
       <div className={styles.honeypot} aria-hidden="true">
@@ -146,7 +159,7 @@ export default function ContactForm() {
       </div>
 
       <div className={styles.row}>
-        <div className={styles.field}>
+        <div className={styles.field} data-shake={errors.name ? shakeToken : undefined}>
           <label htmlFor="contact-name">Name</label>
           <input
             ref={nameRef}
@@ -169,7 +182,7 @@ export default function ContactForm() {
           ) : null}
         </div>
 
-        <div className={styles.field}>
+        <div className={styles.field} data-shake={errors.email ? shakeToken : undefined}>
           <label htmlFor="contact-email">Work email</label>
           <input
             ref={emailRef}
@@ -227,7 +240,7 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <div className={styles.field}>
+      <div className={styles.field} data-shake={errors.message ? shakeToken : undefined}>
         <label htmlFor="contact-message">Project brief</label>
         <textarea
           ref={messageRef}
@@ -250,26 +263,20 @@ export default function ContactForm() {
       </div>
 
       <div className={styles.footer}>
-        <button
-          type="submit"
-          className={`button button-primary ${styles.submitBtn}`}
-          disabled={status === 'submitting'}
-        >
-          {status === 'submitting' ? (
-            <>
-              <Loader2 size={15} className={styles.spinner} aria-hidden="true" />
-              Sending inquiry…
-            </>
-          ) : (
+        <CompleteSpinnerButton
+          state={buttonState}
+          loadingAriaLabel="Sending project inquiry"
+          doneAriaLabel="Project inquiry sent"
+          idleLabel={
             <>
               <Send size={14} aria-hidden="true" />
               Send project inquiry
             </>
-          )}
-        </button>
+          }
+        />
 
         <div className={styles.feedback} role="status" aria-live="polite">
-          {status === 'sent' ? (
+          {serverMessage && status !== 'error' ? (
             <span className={styles.successText}>
               <CheckCircle2 size={15} aria-hidden="true" />
               {serverMessage}

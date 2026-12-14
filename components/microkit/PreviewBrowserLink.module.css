@@ -1,0 +1,62 @@
+@layer components {
+  .previewLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--green);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .previewIcon {
+    position: relative;
+    display: grid;
+    width: 14px;
+    height: 14px;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .previewArrow {
+    position: absolute;
+    transform: rotate(-45deg);
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .previewArrowIncoming {
+    transform: translate(-12px, 12px) rotate(-45deg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .previewLink:hover .previewArrowCurrent {
+      transform: translate(12px, -12px) rotate(-45deg);
+    }
+
+    .previewLink:hover .previewArrowIncoming {
+      transform: translate(0, 0) rotate(-45deg);
+    }
+  }
+
+  .previewLink:focus-visible .previewArrowCurrent {
+    transform: translate(12px, -12px) rotate(-45deg);
+  }
+
+  .previewLink:focus-visible .previewArrowIncoming {
+    transform: translate(0, 0) rotate(-45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .previewArrow {
+      transition: none;
+    }
+
+    .previewArrowIncoming {
+      display: none;
+    }
+
+    .previewLink:hover .previewArrowCurrent,
+    .previewLink:focus-visible .previewArrowCurrent {
+      transform: rotate(-45deg);
+    }
+  }
+}

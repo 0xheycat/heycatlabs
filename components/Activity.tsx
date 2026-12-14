@@ -1,6 +1,7 @@
 import { ArrowUpRight, Code2, Layers, Star } from 'lucide-react';
+import { CountUpNumber } from '@/components/microkit';
 import type { GithubRepository } from '@/lib/github';
-import { formatCompactNumber, formatDate } from '@/lib/format';
+import { formatDate } from '@/lib/format';
 import SectionHeader from './SectionHeader';
 import styles from './Activity.module.css';
 
@@ -30,17 +31,21 @@ export default function Activity({
         <div className={styles.metricStack}>
           <article>
             <Star size={18} aria-hidden="true" />
-            <strong>{githubAvailable ? formatCompactNumber(totalStars) : '—'}</strong>
+            <strong>{githubAvailable ? <CountUpNumber value={totalStars} /> : '—'}</strong>
             <span>total GitHub stars</span>
           </article>
           <article>
             <Code2 size={18} aria-hidden="true" />
-            <strong>{githubAvailable && languageCount > 0 ? languageCount : '—'}</strong>
+            <strong>
+              {githubAvailable && languageCount > 0 ? <CountUpNumber value={languageCount} /> : '—'}
+            </strong>
             <span>active languages</span>
           </article>
           <article>
             <Layers size={18} aria-hidden="true" />
-            <strong>{liveToolsCount}</strong>
+            <strong>
+              <CountUpNumber value={liveToolsCount} duration={1200} />
+            </strong>
             <span>live tools &amp; demos</span>
           </article>
         </div>
