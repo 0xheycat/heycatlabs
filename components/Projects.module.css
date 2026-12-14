@@ -150,13 +150,11 @@
     border-right: 1px solid var(--line-strong);
     border-bottom: 1px solid var(--line-strong);
     background: color-mix(in srgb, var(--surface) 76%, transparent);
-    transition: background 220ms ease, transform 220ms ease;
+    transition: background 220ms ease, border-color 220ms ease;
   }
 
   .systemCard:hover {
-    z-index: 1;
     background: var(--surface-2);
-    transform: translateY(-4px);
   }
 
   .systemTopline,
