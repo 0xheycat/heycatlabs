@@ -93,7 +93,7 @@ export default function ContactForm() {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === 'submitting') return;
+    if (status === 'submitting' || status === 'sent') return;
 
     const nextErrors: FormErrors = {
       name: validateField('name', values.name),

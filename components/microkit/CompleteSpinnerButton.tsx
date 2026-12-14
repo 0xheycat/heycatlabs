@@ -45,7 +45,7 @@ export function CompleteSpinnerButton({
       ref={buttonRef}
       type="submit"
       data-state={state}
-      disabled={disabled || state === 'loading'}
+      disabled={disabled || state !== 'idle'}
       aria-busy={state === 'loading'}
       aria-label={
         state === 'loading'

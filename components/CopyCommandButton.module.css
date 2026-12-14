@@ -3,7 +3,7 @@
     appearance: none;
     display: inline-flex;
     flex: 0 0 auto;
-    min-height: 30px;
+    min-height: 32px;
     align-items: center;
     gap: 6px;
     padding: 0 11px 0 9px;
@@ -27,9 +27,16 @@
 
   @media (hover: hover) and (pointer: fine) {
     .copyConfirmBtn[data-state='idle']:hover {
-      border-color: var(--accent);
-      background: rgba(243, 165, 31, 0.12);
-      color: var(--accent);
+      border-color: #f3a51f;
+      background: rgba(243, 165, 31, 0.14);
+      color: #f3a51f;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .copyConfirmBtn {
+      min-height: 40px;
+      padding: 0 14px 0 11px;
     }
   }
 
@@ -37,20 +44,22 @@
     transform: scale(0.95);
   }
 
-  .copyConfirmBtn[data-state='copied'] {
-    border-color: var(--accent);
-    background: var(--accent);
+  .copyConfirmBtn[data-state='copied'],
+  .copyConfirmBtn[data-state='copied']:hover {
+    border-color: #f3a51f;
+    background: #f3a51f;
     color: #0b0a08;
   }
 
-  .copyConfirmBtn[data-state='failed'] {
-    border-color: var(--danger);
-    background: var(--danger);
+  .copyConfirmBtn[data-state='failed'],
+  .copyConfirmBtn[data-state='failed']:hover {
+    border-color: #f06d6d;
+    background: #f06d6d;
     color: #0b0a08;
   }
 
   .copyConfirmBtn:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid #f3a51f;
     outline-offset: 3px;
   }
 

@@ -10,13 +10,13 @@ export type SocialProfileItem = {
 };
 
 const highlightByIcon: Record<BrandIconId, string> = {
-  github: '#f3a51f',
-  x: '#e5e7eb',
+  github: 'var(--accent)',
+  x: 'var(--text)',
   farcaster: '#8a63d2',
-  talent: '#49c6d9',
-  telegram: '#29a9ea',
+  talent: 'var(--cyan)',
+  telegram: '#0284c7',
   discord: '#5865f2',
-  zora: '#3b82f6',
+  zora: '#2563eb',
 };
 
 export function SocialHighlightCards({

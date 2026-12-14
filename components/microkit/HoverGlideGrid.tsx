@@ -111,6 +111,16 @@ export function HoverGlideGrid({
       { signal },
     );
 
+    host.addEventListener(
+      'animationend',
+      () => {
+        if (!shown) return;
+        drawMask();
+        place();
+      },
+      { signal },
+    );
+
     const reflow = new ResizeObserver(() => {
       if (!shown) return;
       drawMask();

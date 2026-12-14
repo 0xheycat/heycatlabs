@@ -88,52 +88,6 @@
     line-height: 1.5;
   }
 
-  .filterBar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-
-  .filterTab {
-    display: inline-flex;
-    min-height: 38px;
-    align-items: center;
-    gap: 8px;
-    padding: 0 13px;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    background: var(--surface);
-    color: var(--text-soft);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
-  }
-
-  .filterTab small {
-    color: var(--muted);
-    font-size: 0.66rem;
-  }
-
-  .filterTab:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .filterTabActive {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--bg);
-    font-weight: 700;
-  }
-
-  .filterTabActive small {
-    color: var(--bg);
-    opacity: 0.85;
-  }
-
   .systemsGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -291,7 +245,7 @@
     font-weight: 700;
   }
 
-  .liveAction {
+  .systemLinks .liveAction {
     color: var(--green);
   }
 

@@ -88,7 +88,6 @@ export default function ThemeToggle() {
   function selectTheme(next: Theme, trigger?: HTMLElement) {
     const prevResolved = resolveTheme(theme);
     const nextResolved = resolveTheme(next);
-    setTheme(next);
     writeStoredTheme(next);
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -98,6 +97,7 @@ export default function ThemeToggle() {
       reducedMotion ||
       typeof document.startViewTransition !== 'function'
     ) {
+      setTheme(next);
       applyThemeWithoutFlash(nextResolved);
       return;
     }
@@ -109,6 +109,7 @@ export default function ThemeToggle() {
 
     const transition = document.startViewTransition(() => {
       flushSync(() => {
+        setTheme(next);
         root.dataset.theme = nextResolved;
         root.style.colorScheme = nextResolved;
       });

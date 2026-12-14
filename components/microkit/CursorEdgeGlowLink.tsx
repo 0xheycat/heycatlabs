@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, type ReactNode } from 'react';
 import styles from './CursorEdgeGlowLink.module.css';
 
@@ -139,6 +140,19 @@ export function CursorEdgeGlowLink({
     };
   }, []);
 
+  const inner = (
+    <>
+      <span ref={lightTrackRef} className={styles.edgeLightTrack} aria-hidden="true">
+        <span className={styles.edgeLightCore} />
+        <span className={styles.edgeLightBloom} />
+      </span>
+      <span className={styles.edgeLightLabel}>
+        {children}
+        {icon}
+      </span>
+    </>
+  );
+
   return (
     <div
       ref={containerRef}
@@ -158,16 +172,15 @@ export function CursorEdgeGlowLink({
         <span className={styles.edgeLightInnerGlow} />
         <span className={styles.edgeLightRim} />
       </span>
-      <a ref={linkRef} href={href} className={styles.edgeLightControl}>
-        <span ref={lightTrackRef} className={styles.edgeLightTrack} aria-hidden="true">
-          <span className={styles.edgeLightCore} />
-          <span className={styles.edgeLightBloom} />
-        </span>
-        <span className={styles.edgeLightLabel}>
-          {children}
-          {icon}
-        </span>
-      </a>
+      {href.startsWith('/') ? (
+        <Link ref={linkRef} href={href} className={styles.edgeLightControl}>
+          {inner}
+        </Link>
+      ) : (
+        <a ref={linkRef} href={href} className={styles.edgeLightControl}>
+          {inner}
+        </a>
+      )}
     </div>
   );
 }

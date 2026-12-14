@@ -85,6 +85,12 @@
     transition: color 240ms var(--ease-out);
   }
 
+  @media (pointer: coarse) {
+    .glidePillTab {
+      min-height: 44px;
+    }
+  }
+
   .glidePillTab small {
     color: var(--muted);
     font-size: 0.66rem;
