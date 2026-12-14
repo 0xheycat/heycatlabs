@@ -1,0 +1,29 @@
+@layer components {
+  .countUp {
+    display: inline-grid;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .countUpValue {
+    grid-area: 1 / 1;
+    color: transparent;
+  }
+
+  .countUpTicker {
+    grid-area: 1 / 1;
+    justify-self: start;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .countUpValue {
+      color: inherit;
+    }
+
+    .countUpTicker {
+      visibility: hidden;
+    }
+  }
+}

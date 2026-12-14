@@ -1,0 +1,76 @@
+@layer components {
+  .readMoreSwap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    overflow: hidden;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .readMoreArrow {
+    flex: 0 0 14px;
+    width: 14px;
+    transition:
+      flex-basis 240ms var(--ease-out),
+      width 240ms var(--ease-out),
+      opacity 180ms ease,
+      transform 240ms var(--ease-out);
+  }
+
+  .readMoreArrowLeft {
+    flex-basis: 0;
+    width: 0;
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .readMoreSwap:hover .readMoreArrowLeft {
+      flex-basis: 14px;
+      width: 14px;
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .readMoreSwap:hover .readMoreArrowRight {
+      flex-basis: 0;
+      width: 0;
+      opacity: 0;
+      transform: translateX(8px);
+    }
+  }
+
+  .readMoreSwap:focus-visible .readMoreArrowLeft {
+    flex-basis: 14px;
+    width: 14px;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .readMoreSwap:focus-visible .readMoreArrowRight {
+    flex-basis: 0;
+    width: 0;
+    opacity: 0;
+    transform: translateX(8px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .readMoreArrow {
+      transition: none;
+    }
+
+    .readMoreArrowLeft {
+      display: none;
+    }
+
+    .readMoreSwap:hover .readMoreArrowRight,
+    .readMoreSwap:focus-visible .readMoreArrowRight {
+      flex-basis: 14px;
+      width: 14px;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

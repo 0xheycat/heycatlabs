@@ -1,0 +1,129 @@
+@layer components {
+  .glidePillTabs {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    gap: 3px;
+    margin-bottom: 20px;
+    padding: 4px;
+    overflow-x: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    scrollbar-width: none;
+  }
+
+  .glidePillTabs,
+  .glidePillTabs * {
+    box-sizing: border-box;
+  }
+
+  .glidePillTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .glidePillGlide,
+  .glidePillIndicator {
+    position: absolute;
+    left: 0;
+    z-index: 0;
+    display: block;
+    width: 0;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .glidePillGlide {
+    top: 0;
+    height: 0;
+    background: var(--surface-3);
+    transition:
+      transform 300ms cubic-bezier(0.32, 0.72, 0, 1),
+      width 300ms cubic-bezier(0.32, 0.72, 0, 1),
+      height 300ms cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 220ms ease;
+  }
+
+  .glidePillIndicator {
+    top: 4px;
+    bottom: 4px;
+    background: var(--accent);
+    transition:
+      transform 380ms cubic-bezier(0.32, 0.72, 0, 1),
+      width 380ms cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 260ms ease;
+  }
+
+  .glidePillGlide[data-visible],
+  .glidePillIndicator[data-visible] {
+    opacity: 1;
+  }
+
+  .glidePillTab {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 240ms var(--ease-out);
+  }
+
+  @media (pointer: coarse) {
+    .glidePillTab {
+      min-height: 44px;
+    }
+  }
+
+  .glidePillTab small {
+    color: var(--muted);
+    font-size: 0.66rem;
+    transition: color 240ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .glidePillTab:hover {
+      color: var(--text);
+    }
+  }
+
+  .glidePillTab[data-selected],
+  .glidePillTab[data-selected]:hover {
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .glidePillTab[data-selected] small,
+  .glidePillTab[data-selected]:hover small {
+    color: var(--bg);
+    opacity: 0.85;
+  }
+
+  .glidePillTab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glidePillGlide,
+    .glidePillIndicator {
+      transition-property: opacity;
+    }
+  }
+}

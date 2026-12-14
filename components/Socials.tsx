@@ -1,6 +1,6 @@
 import { ArrowUpRight, Clock, FileText, Heart } from 'lucide-react';
+import { HoverGlideGrid, SocialHighlightCards } from '@/components/microkit';
 import { site } from '@/data/site';
-import { brandIcons } from './BrandIcons';
 import ContactForm from './ContactForm';
 import SectionHeader from './SectionHeader';
 import styles from './Socials.module.css';
@@ -15,15 +15,18 @@ export default function Socials() {
         description="Available for select engineering engagements in MCP servers, AI agent QA, and web3 tooling—or support ongoing open-source work on GitHub."
       />
 
-      <div className={styles.servicesGrid} aria-label="Consulting and engineering services">
+      <HoverGlideGrid
+        className={styles.servicesGrid}
+        ariaLabel="Consulting and engineering services"
+      >
         {site.services.map((service) => (
-          <article key={service.title} className={styles.serviceCard}>
+          <article key={service.title} className={styles.serviceCard} data-glide-card="">
             <span>{service.index}</span>
             <h3>{service.title}</h3>
             <p>{service.detail}</p>
           </article>
         ))}
-      </div>
+      </HoverGlideGrid>
 
       <div className={styles.inquiryGrid}>
         <div className={styles.inquirySidebar}>
@@ -61,27 +64,7 @@ export default function Socials() {
         </div>
       </div>
 
-      <ul className={styles.connectIcons}>
-        {site.profiles.map(({ label, href, handle, icon }) => {
-          const Icon = brandIcons[icon];
-
-          return (
-            <li key={label}>
-              <a
-                href={href}
-                target="_blank"
-                rel="me noreferrer"
-                className={styles.connectIconLink}
-                aria-label={`${label} (${handle})`}
-                title={`${label} · ${handle}`}
-              >
-                <Icon size={20} />
-                <span className={styles.connectIconLabel}>{label}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <SocialHighlightCards profiles={site.profiles} />
     </section>
   );
 }

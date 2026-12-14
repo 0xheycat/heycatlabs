@@ -74,23 +74,6 @@
     justify-self: end;
   }
 
-  .windowDots {
-    display: flex;
-    gap: 6px;
-  }
-
-  .windowDots i {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--muted);
-    opacity: 0.45;
-  }
-
-  .windowDots i:first-child { background: #ff645f; opacity: 1; }
-  .windowDots i:nth-child(2) { background: #f5bc42; opacity: 1; }
-  .windowDots i:nth-child(3) { background: #48c96b; opacity: 1; }
-
   .codeBody {
     display: grid;
     gap: 18px;
@@ -137,25 +120,7 @@
   }
 
   .copyBtn {
-    display: inline-flex;
-    flex: 0 0 auto;
-    min-height: 30px;
-    align-items: center;
-    gap: 6px;
-    padding: 0 9px;
-    border: 1px solid rgba(242, 236, 217, 0.18);
-    border-radius: 3px;
-    background: transparent;
-    color: #cec5ae;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    cursor: pointer;
-    transition: border-color 180ms ease, color 180ms ease;
-  }
-
-  .copyBtn:hover {
-    border-color: #f3a51f;
-    color: #f3a51f;
+    flex-shrink: 0;
   }
 
   .terminalOutput {

@@ -1,8 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, ExternalLink, GitFork, Package, Star } from 'lucide-react';
+import { ArrowUpRight, GitFork, Package, Star } from 'lucide-react';
+import {
+  GlidePillTabs,
+  HoverGlideGrid,
+  PreviewBrowserLink,
+  ReadMoreSwapLink,
+  type GlideTabItem,
+} from '@/components/microkit';
 import type { ProjectFilterGroup, ProjectItem } from '@/data/site';
 import { formatCompactNumber } from '@/lib/format';
 import styles from './Projects.module.css';
@@ -54,6 +60,15 @@ export default function ProjectsClient({ projects }: { projects: EnrichedProject
     window.history.replaceState(null, '', url.toString());
   }
 
+  const tabsWithCounts: GlideTabItem<ProjectFilterGroup>[] = filterTabs.map((tab) => ({
+    id: tab.id,
+    label: tab.label,
+    count:
+      tab.id === 'all'
+        ? projects.length
+        : projects.filter(({ item }) => item.filterGroup === tab.id).length,
+  }));
+
   const visibleProjects =
     activeFilter === 'all'
       ? projects
@@ -61,36 +76,21 @@ export default function ProjectsClient({ projects }: { projects: EnrichedProject
 
   return (
     <>
-      <div className={styles.filterBar} role="group" aria-label="Filter projects by category">
-        {filterTabs.map((tab) => {
-          const count =
-            tab.id === 'all'
-              ? projects.length
-              : projects.filter(({ item }) => item.filterGroup === tab.id).length;
+      <GlidePillTabs
+        tabs={tabsWithCounts}
+        value={activeFilter}
+        onChange={selectFilter}
+        ariaLabel="Filter projects by category"
+      />
 
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              aria-pressed={activeFilter === tab.id}
-              className={`${styles.filterTab} ${activeFilter === tab.id ? styles.filterTabActive : ''}`}
-              onClick={() => selectFilter(tab.id)}
-            >
-              <span>{tab.label}</span>
-              <small>{count}</small>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className={styles.systemsGrid}>
+      <HoverGlideGrid className={styles.systemsGrid}>
         {visibleProjects.map(({ item, stars, forks, language, npmVersion, npmMonthlyDownloads }) => {
           const showStarBadge = typeof stars === 'number' && stars >= 5;
           const showForkBadge = showStarBadge && typeof forks === 'number' && forks > 0;
           const hasNpmStats = Boolean(npmVersion);
 
           return (
-            <article className={styles.systemCard} key={item.name}>
+            <article className={styles.systemCard} data-glide-card="" key={item.name}>
               <div className={styles.systemTopline}>
                 <span className={styles.systemIndex}>{item.index}</span>
                 <span className={`${styles.status} ${statusStyles[item.status] ?? ''}`}>
@@ -147,21 +147,14 @@ export default function ProjectsClient({ projects }: { projects: EnrichedProject
 
                 <div className={styles.systemLinks}>
                   {item.liveHref && item.liveLabel ? (
-                    <a
+                    <PreviewBrowserLink
                       href={item.liveHref}
-                      target="_blank"
-                      rel="noreferrer"
+                      label={item.liveLabel}
+                      ariaLabel={`Open ${item.name} ${item.liveLabel}`}
                       className={styles.liveAction}
-                      aria-label={`Open ${item.name} ${item.liveLabel}`}
-                    >
-                      {item.liveLabel} <ExternalLink size={13} aria-hidden="true" />
-                    </a>
+                    />
                   ) : null}
-                  {item.caseStudyHref ? (
-                    <Link href={item.caseStudyHref}>
-                      Details <ArrowRight size={14} aria-hidden="true" />
-                    </Link>
-                  ) : null}
+                  {item.caseStudyHref ? <ReadMoreSwapLink href={item.caseStudyHref} /> : null}
                   <a
                     href={item.href}
                     target="_blank"
@@ -175,7 +168,7 @@ export default function ProjectsClient({ projects }: { projects: EnrichedProject
             </article>
           );
         })}
-      </div>
+      </HoverGlideGrid>
     </>
   );
 }
